@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Puncak Bannag Valley View — Sample Booking Demo</title>
@@ -225,6 +226,7 @@ footer p+p{margin-top:6px;font-size:.9rem}
 </style>
 </head>
 <body>
+<div id="demo-banner" style="position:sticky;top:0;z-index:9999;background:#fff3cd;color:#664d03;padding:10px 16px;text-align:center;font:600 14px/1.4 system-ui,sans-serif;border-bottom:1px solid #ffda6a;">DEMO ONLY: design preview, not the official website. No payments are accepted here.</div>
 <a class="skip" href="#main" id="skip" data-i18n="skip">Skip to content</a>
 
 <div id="page">
@@ -387,7 +389,7 @@ footer p+p{margin-top:6px;font-size:.9rem}
   </div>
   <div class="d-foot" id="foot2" hidden>
     <button type="button" class="btn btn-ghost" id="btnBack" data-i18n="back">Back</button>
-    <button type="button" class="btn btn-accent" id="btnGen" data-i18n="gen">Generate Official Booking Voucher</button>
+    <button type="button" class="btn btn-accent" id="btnGen" data-i18n="gen">Generate Demo Booking Voucher</button>
     <p class="hint" id="slipHint" style="flex-basis:100%;margin:0"></p>
   </div>
 </aside>
@@ -417,7 +419,7 @@ const WHATSAPP_DISPLAY = '+60 11-2520 8944';
 const DEPOSIT = 100;                             // refundable, paid on arrival (NOT in online payment)
 const BOOKING_MODE = 'INSTANT_100';              // 'INSTANT_100' or 'HOLD_2HR'
 const ACCOUNT_NAME = 'Puncak Bannag Valley View';
-const ACCOUNT_NUMBER = '0000 0000 0000';         // PLACEHOLDER — demo only
+const ACCOUNT_NUMBER = '[Demo account number]';         // PLACEHOLDER — demo only
 const HALAL_CLAIM = true;
 const MAPS_QUERY = 'Kampung Bannag, Jalan Tambunan-Penampang, 89650 Tambunan, Sabah';
 const HOLD_MS = 2 * 60 * 60 * 1000;
@@ -479,7 +481,7 @@ a2n:"BBQ Grill Pit, Charcoal & Firestarter Bundle",a2d:"{p} per bundle",
 a3n:"Extra Floor Mattress & Thick Winter Comforter",a3d:"{p} per mattress per night · max 2 per unit",
 lblName:"Guest Full Name",lblPhone:"WhatsApp Number",lblArr:"Estimated Arrival Time (optional)",lblNotes:"Notes (optional)",phName:"Your full name",phNotes:"Special requests, celebrations, dietary needs…",
 sumTitle:"Price Summary",sumStay:"Stay total",sumAddons:"Add-ons total",sumPay:"Amount to pay online",sumDeposit:"Payable on arrival (refundable)",sumDepNote:"Security deposit — not included in the online payment.",
-continue:"Continue to Payment",back:"Back",gen:"Generate Official Booking Voucher",
+continue:"Continue to Payment",back:"Back",gen:"Generate Demo Booking Voucher",
 eName:"Please enter your full name.",ePhone:"Please enter a valid Malaysian mobile number (e.g. 012-345 6789).",eIn:"Check-in cannot be in the past.",eOut:"Check-out must be at least 1 night after check-in.",eDate:"Please choose valid dates.",
 eAdult:"At least 1 adult is required.",eCap:"Total guests cannot exceed {m} for this stay.",eCapAll:"Our largest villa sleeps a maximum of 10 guests.",eFix:"Please fix the highlighted fields.",
 eSlip:"Please upload your payment slip screenshot to continue.",eFile:"Please choose an image file (max 8 MB).",
@@ -532,7 +534,7 @@ a2n:"Bundle Pemanggang BBQ, Arang & Pemula Api",a2d:"{p} setiap bundle",
 a3n:"Tilam Lantai Tambahan & Comforter Musim Sejuk Tebal",a3d:"{p} setiap tilam semalam · maks 2 setiap unit",
 lblName:"Nama Penuh Tetamu",lblPhone:"Nombor WhatsApp",lblArr:"Anggaran Waktu Ketibaan (pilihan)",lblNotes:"Catatan (pilihan)",phName:"Nama penuh anda",phNotes:"Permintaan khas, sambutan, keperluan diet…",
 sumTitle:"Ringkasan Harga",sumStay:"Jumlah penginapan",sumAddons:"Jumlah tambahan",sumPay:"Jumlah bayaran dalam talian",sumDeposit:"Dibayar semasa ketibaan (boleh dikembalikan)",sumDepNote:"Deposit keselamatan — tidak termasuk dalam bayaran dalam talian.",
-continue:"Teruskan ke Pembayaran",back:"Kembali",gen:"Jana Baucar Tempahan Rasmi",
+continue:"Teruskan ke Pembayaran",back:"Kembali",gen:"Jana Baucar Tempahan Demo",
 eName:"Sila masukkan nama penuh anda.",ePhone:"Sila masukkan nombor telefon bimbit Malaysia yang sah (cth. 012-345 6789).",eIn:"Tarikh daftar masuk tidak boleh pada masa lalu.",eOut:"Daftar keluar mestilah sekurang-kurangnya 1 malam selepas daftar masuk.",eDate:"Sila pilih tarikh yang sah.",
 eAdult:"Sekurang-kurangnya 1 orang dewasa diperlukan.",eCap:"Jumlah tetamu tidak boleh melebihi {m} untuk penginapan ini.",eCapAll:"Vila terbesar kami memuatkan maksimum 10 tetamu.",eFix:"Sila betulkan ruangan yang ditandakan.",
 eSlip:"Sila muat naik tangkapan skrin slip pembayaran untuk meneruskan.",eFile:"Sila pilih fail imej (maks 8 MB).",
