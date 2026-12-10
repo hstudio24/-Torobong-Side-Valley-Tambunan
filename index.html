@@ -1,2096 +1,1005 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#FAF6F0">
-<meta name="description" content="Discover Sabandar Leisure Rides & Chalets. Explore coastal chalets, horseback riding, ATV adventures and family stays in Tuaran, Sabah.">
-
-<title>Sabandar Leisure Rides & Chalets | Coastal Escape</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puncak Bannag Valley View — Sample Booking Demo</title>
+<meta name="description" content="Sample interactive booking demo for Puncak Bannag Valley View, Tambunan, Sabah. Unofficial demo.">
+<meta name="theme-color" content="#365E4D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+/* Scroll-to-top: runs immediately */
+try{history.scrollRestoration='manual'}catch(e){}
+(function(){
+  function top(){
+    var d=document.documentElement,p=d.style.scrollBehavior;
+    d.style.scrollBehavior='auto';window.scrollTo(0,0);d.style.scrollBehavior=p;
+    if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  }
+  function go(){top();setTimeout(top,100)}
+  top();
+  document.addEventListener('DOMContentLoaded',go);
+  window.addEventListener('load',go);
+  window.addEventListener('pageshow',go);
+})();
+</script>
 <style>
-:root {
-  --sand:#FAF6F0;
-  --ink:#261D17;
-  --terracotta:#C86442;
-  --sage:#3A6B5C;
-  --sage-light:#E5EEE8;
-  --cream:#FFFDF9;
-  --muted:#786E65;
-  --border:#E8DED2;
-  --shadow:0 12px 35px rgba(38,29,23,.09);
-  --radius:22px;
-  --font-heading:'Fraunces',Georgia,serif;
-  --font-body:'Plus Jakarta Sans',Arial,sans-serif;
-}
-
+:root{--mist:#F5F6F4;--ink:#1C2421;--fern:#365E4D;--fern-d:#27463A;--chestnut:#B86B43;--chestnut-d:#96532F;--line:#D9DFDB;--muted:#55625C;--sh:0 12px 32px -14px rgba(28,36,33,.3);
+--serif:"Cormorant Garamond","Times New Roman",Georgia,serif;
+--sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",Roboto,Arial,sans-serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
-body{
-  margin:0;
-  background:var(--sand);
-  color:var(--ink);
-  font-family:var(--font-body);
-  font-size:14px;
-  line-height:1.7;
-  overflow-x:hidden;
-}
-body.locked{overflow:hidden}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-a{color:inherit}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 1rem/1.6 var(--sans);overflow-x:hidden}
+body.lock{overflow:hidden}
 img{max-width:100%;display:block}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
-  outline:3px solid var(--sage);
-  outline-offset:3px;
-}
-.container{width:min(1160px,calc(100% - 40px));margin:auto}
-.serif{font-family:var(--font-heading)}
-.eyebrow{
-  color:var(--terracotta);
-  font-size:11px;
-  font-weight:800;
-  text-transform:uppercase;
-  letter-spacing:2px;
-}
-.section{padding:85px 0}
-.section-heading{text-align:center;margin-bottom:36px}
-.section-heading h2{
-  font-family:var(--font-heading);
-  font-size:clamp(32px,5vw,49px);
-  line-height:1.15;
-  margin:9px 0 12px;
-}
-.section-heading p{color:var(--muted);max-width:580px;margin:auto}
-.btn{
-  min-height:48px;
-  padding:12px 22px;
-  border:0;
-  border-radius:999px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:9px;
-  font-weight:800;
-  font-size:12px;
-  transition:.2s;
-  text-decoration:none;
-}
-.btn-primary{background:var(--terracotta);color:white}
-.btn-primary:hover{background:#a94c30;transform:translateY(-2px)}
-.btn-dark{background:var(--ink);color:white}
-.btn-outline{background:transparent;border:1px solid var(--border);color:var(--ink)}
-.btn-sage{background:var(--sage);color:white}
+h1,h2,h3{font-family:var(--serif);line-height:1.1;margin:0;font-weight:700}
+p{margin:0}
+:focus-visible{outline:3px solid var(--chestnut);outline-offset:2px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 16px}
+.vh,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:#fff;color:var(--ink);padding:10px 16px;border-radius:10px;z-index:300;font-weight:600}
+.skip:focus{top:8px}
+/* header */
+.top{position:sticky;top:0;z-index:50}
+.sample{background:var(--ink);color:#fff;font-size:.78rem;text-align:center;padding:5px 12px;letter-spacing:.04em;min-height:28px;display:flex;align-items:center;justify-content:center}
+.bar{background:rgba(245,246,244,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px}
+.brand{font:700 1.1rem/1.05 var(--serif);color:var(--fern);min-width:0}
+.lang{display:flex;gap:2px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px;flex:none}
+.lang button{min-width:44px;min-height:44px;border:0;background:none;border-radius:999px;font:600 .85rem var(--sans);color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--fern);color:#fff}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid transparent;font:600 1rem var(--sans);cursor:pointer;text-decoration:none;text-align:center;transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-1px)}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.small{font-size:11px;color:var(--muted)}
-.icon{width:25px;height:25px;flex-shrink:0;color:var(--sage)}
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s,transform .65s}
-.reveal.visible{opacity:1;transform:none}
-
-/* SAMPLE NOTICE */
-.sample-banner{
-  position:sticky;top:0;z-index:1000;
-  background:var(--ink);color:#fff;
-  text-align:center;padding:5px 12px;
-  font-size:10px;font-weight:800;letter-spacing:1.1px;
-}
-.topbar{
-  height:72px;background:rgba(250,246,240,.96);
-  position:sticky;top:27px;z-index:100;
-  border-bottom:1px solid var(--border);
-  backdrop-filter:blur(12px);
-}
-.nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand-mark{
-  width:39px;height:39px;border-radius:13px;
-  background:var(--terracotta);color:white;
-  display:grid;place-items:center;font-family:var(--font-heading);
-  font-size:20px;font-weight:700;
-}
-.brand-name{font-family:var(--font-heading);font-size:17px;font-weight:700;line-height:1.1}
-.brand-sub{font-size:9px;color:var(--muted);letter-spacing:1px}
-.nav-actions{display:flex;align-items:center;gap:12px}
-.language-select{
-  padding:8px 10px;border-radius:10px;
-  background:white;border:1px solid var(--border);
-  font-size:11px;font-weight:800;color:var(--ink);
-}
-.nav-book{padding:10px 17px;min-height:42px;font-size:11px}
-
-/* HERO */
-.hero{
-  min-height:660px;
-  display:flex;align-items:center;
-  position:relative;isolation:isolate;
-  background:linear-gradient(90deg,rgba(25,22,18,.68),rgba(25,22,18,.12)),
-  url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=85') center 55%/cover;
-  color:white;
-}
-.hero::after{
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(0deg,rgba(25,22,18,.38),transparent 55%);
-}
-.hero-content{padding:80px 0;max-width:800px}
-.hero-badge{
-  display:inline-block;padding:8px 14px;
-  border-radius:30px;background:rgba(255,255,255,.17);
-  border:1px solid rgba(255,255,255,.4);
-  font-size:11px;font-weight:800;letter-spacing:.7px;
-  backdrop-filter:blur(8px);
-}
-.hero h1{
-  font-family:var(--font-heading);
-  font-size:clamp(48px,8vw,82px);
-  line-height:1.04;
-  margin:22px 0 16px;
-  letter-spacing:-2px;
-}
-.hero p{max-width:520px;color:rgba(255,255,255,.9);font-size:15px}
-.hero-search{
-  margin-top:32px;background:var(--cream);
-  color:var(--ink);border-radius:19px;
-  padding:17px;display:grid;
-  grid-template-columns:1.2fr 1.2fr .8fr .8fr auto;
-  gap:12px;align-items:end;
-  box-shadow:0 20px 60px rgba(0,0,0,.2);
-}
-.field label{
-  display:block;font-size:10px;font-weight:800;
-  margin-bottom:5px;color:var(--muted);
-}
-.field input,.field select,.field textarea{
-  width:100%;min-height:43px;
-  border:1px solid var(--border);
-  border-radius:10px;background:white;
-  color:var(--ink);padding:10px;
-  font-size:12px;
-}
-.hero-search .btn{height:45px;white-space:nowrap}
-.hero-footnote{font-size:10px!important;margin-top:12px!important}
-
-/* INTRO */
-.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
-.intro-photo{
-  height:390px;border-radius:28px;overflow:hidden;
-  background:linear-gradient(135deg,#d8b48d,#C86442,#3A6B5C);
-  position:relative;
-}
-.intro-photo img{width:100%;height:100%;object-fit:cover}
-.intro-copy h2{font:600 clamp(34px,5vw,47px)/1.15 var(--font-heading);margin:12px 0}
-.intro-copy p{color:var(--muted)}
-.stats{display:flex;gap:30px;margin-top:25px}
-.stat strong{display:block;font:700 26px var(--font-heading);color:var(--terracotta)}
-.stat span{font-size:10px;color:var(--muted)}
-
-/* FACILITIES */
-.facilities-section{background:#F0E9DF}
-.facility-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.facility{
-  background:var(--cream);padding:25px;border-radius:19px;
-  box-shadow:0 4px 20px rgba(38,29,23,.035);
-}
-.facility .icon-box{
-  width:48px;height:48px;background:var(--sage-light);
-  border-radius:15px;display:grid;place-items:center;margin-bottom:14px;
-}
-.facility h3{font-size:14px;margin:0 0 6px}
-.facility p{font-size:11px;color:var(--muted);margin:0}
-
-/* STAYS */
-.filter-tabs{
-  display:flex;justify-content:center;gap:9px;
-  flex-wrap:wrap;margin-bottom:30px;
-}
-.filter-tab{
-  padding:11px 17px;min-height:44px;
-  border:1px solid var(--border);background:white;
-  border-radius:30px;font-size:11px;font-weight:800;color:var(--muted);
-}
-.filter-tab.active{background:var(--ink);border-color:var(--ink);color:white}
-.stay-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:23px}
-.stay-card{
-  background:var(--cream);border:1px solid var(--border);
-  border-radius:var(--radius);overflow:hidden;
-  box-shadow:var(--shadow);display:flex;flex-direction:column;
-}
-.stay-image{
-  height:240px;position:relative;
-  background:linear-gradient(135deg,#d9bb91,#C86442,#3A6B5C);
-  overflow:hidden;
-}
-.stay-image img{width:100%;height:100%;object-fit:cover;transition:.5s}
-.stay-card:hover .stay-image img{transform:scale(1.04)}
-.stay-tag{
-  position:absolute;top:15px;left:15px;
-  background:var(--cream);padding:6px 12px;
-  border-radius:30px;font-size:10px;font-weight:800;
-}
-.stay-content{padding:23px;display:flex;flex-direction:column;flex:1}
-.stay-content h3{font:600 25px/1.2 var(--font-heading);margin:0 0 9px}
-.stay-desc{font-size:11px;color:var(--muted);min-height:40px}
-.stay-meta{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}
-.meta-chip{
-  background:#F1EBE2;padding:7px 10px;
-  border-radius:8px;font-size:10px;font-weight:700;
-}
-.stay-features{padding:0 0 0 17px;color:var(--muted);font-size:11px;flex:1}
-.stay-bottom{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:10px;margin-top:20px;padding-top:17px;
-  border-top:1px solid var(--border);
-}
-.price strong{font:700 25px var(--font-heading);color:var(--terracotta)}
-.price span{font-size:10px;color:var(--muted)}
-.stay-bottom .btn{padding:10px 16px}
-
-/* HOUSE RULES */
-.rules-section{background:var(--sage);color:white}
-.rules-card{
-  max-width:850px;margin:auto;
-  border:1px solid rgba(255,255,255,.2);
-  border-radius:25px;padding:35px;
-  background:rgba(255,255,255,.07);
-}
-.rules-card h2{font:600 37px var(--font-heading);margin:5px 0 25px}
-.rule-list{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.rule{
-  display:flex;gap:12px;align-items:flex-start;
-  font-size:12px;color:rgba(255,255,255,.92);
-}
-.rule-mark{
-  width:25px;height:25px;flex-shrink:0;
-  border-radius:50%;background:rgba(255,255,255,.16);
-  display:grid;place-items:center;font-size:12px;
-}
-.rule strong{color:white}
-
-/* MAP */
-.map-section{padding:75px 0}
-.map-card{
-  background:#F0E9DF;border-radius:26px;padding:35px;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:25px;flex-wrap:wrap;
-}
-.map-card h2{font:600 33px var(--font-heading);margin:5px 0}
-.map-card p{color:var(--muted);font-size:12px}
-.map-actions{display:flex;gap:10px;flex-wrap:wrap}
-
-/* FOOTER */
-footer{background:var(--ink);color:white;padding:40px 0}
-.footer-inner{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
-footer p{font-size:11px;color:rgba(255,255,255,.65)}
-footer a{color:#E7AD91}
-.footer-credit{margin-top:25px;padding-top:20px;border-top:1px solid #51463F;text-align:center;font-size:10px;color:#BEB1A5}
-
-/* DRAWER */
-.overlay{
-  position:fixed;inset:0;background:rgba(22,18,15,.6);
-  z-index:500;opacity:0;visibility:hidden;transition:.25s;
-}
-.overlay.open{opacity:1;visibility:visible}
-.drawer{
-  position:fixed;z-index:501;right:0;top:0;
-  width:min(570px,100%);height:100dvh;
-  background:var(--sand);transform:translateX(105%);
-  transition:transform .3s ease;
-  display:flex;flex-direction:column;
-  box-shadow:-20px 0 60px rgba(0,0,0,.15);
-}
-.drawer.open{transform:translateX(0)}
-.drawer-header{
-  padding:19px 24px;background:var(--cream);
-  border-bottom:1px solid var(--border);
-  display:flex;justify-content:space-between;align-items:center;
-}
-.drawer-title{font:600 23px var(--font-heading)}
-.close-btn{
-  width:43px;height:43px;border:1px solid var(--border);
-  background:white;border-radius:50%;font-size:21px;
-}
-.drawer-progress{display:flex;gap:8px;padding:15px 24px;background:var(--cream)}
-.progress-step{height:4px;border-radius:5px;background:var(--border);flex:1}
-.progress-step.active{background:var(--terracotta)}
-.drawer-body{overflow-y:auto;flex:1;padding:22px 24px 120px}
-.drawer-footer{
-  position:absolute;bottom:0;left:0;right:0;
-  padding:14px 24px calc(14px + env(safe-area-inset-bottom));
-  background:rgba(255,253,249,.97);border-top:1px solid var(--border);
-  backdrop-filter:blur(12px);
-}
-.footer-summary{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
-.footer-summary strong{font:700 24px var(--font-heading);color:var(--terracotta)}
-.drawer-footer .btn{width:100%}
-.drawer-section{margin-bottom:25px}
-.drawer-section h3{font:600 22px var(--font-heading);margin:0 0 13px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form-field{margin-bottom:12px}
-.form-field label{font-size:10px;font-weight:800;display:block;margin-bottom:5px}
-.form-field input,.form-field select,.form-field textarea{
-  width:100%;min-height:45px;border:1px solid var(--border);
-  border-radius:10px;padding:10px 12px;background:white;
-  color:var(--ink);font-size:12px;
-}
-.form-field textarea{min-height:75px;resize:vertical}
-.error{color:#B63B30;font-size:10px;margin-top:4px;display:none}
-.form-field.invalid .error{display:block}
-.form-field.invalid input,.form-field.invalid select{border-color:#B63B30}
-.unit-choice{
-  display:flex;align-items:center;gap:10px;
-  padding:13px;border:1px solid var(--border);
-  border-radius:12px;background:white;margin-bottom:8px;
-  cursor:pointer;
-}
-.unit-choice.selected{border:2px solid var(--sage);background:var(--sage-light)}
-.unit-choice input{accent-color:var(--sage)}
-.unit-choice span{font-size:11px;font-weight:700}
-.unit-choice small{display:block;color:var(--muted);font-weight:400}
-.rate-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.rate-card{
-  background:white;border:1px solid var(--border);
-  border-radius:13px;padding:13px;cursor:pointer;
-}
-.rate-card.selected{border:2px solid var(--terracotta);background:#FCF0E9}
-.rate-card strong{font-size:11px;display:block}
-.rate-card small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
-.rate-card input{accent-color:var(--terracotta)}
-.counter-row{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:12px;background:white;border:1px solid var(--border);
-  border-radius:12px;margin-bottom:9px;
-}
-.counter-row strong{font-size:12px}
-.counter-controls{display:flex;align-items:center;gap:14px}
-.counter-controls button{
-  width:36px;height:36px;border-radius:50%;
-  background:var(--sand);border:1px solid var(--border);
-  font-size:19px;
-}
-.counter-controls span{font-weight:800;min-width:15px;text-align:center}
-.addon-card{
-  display:flex;gap:10px;align-items:flex-start;
-  padding:13px;background:white;border:1px solid var(--border);
-  border-radius:13px;margin-bottom:9px;
-}
-.addon-card input{width:18px;height:18px;accent-color:var(--sage);margin-top:4px}
-.addon-info{flex:1}
-.addon-info strong{font-size:11px;display:block}
-.addon-info small{font-size:10px;color:var(--muted)}
-.addon-controls{display:flex;align-items:center;gap:7px;margin-top:8px}
-.addon-controls button{
-  width:29px;height:29px;border:1px solid var(--border);
-  border-radius:8px;background:var(--sand);
-}
-.addon-controls span{font-size:11px;font-weight:800;min-width:15px;text-align:center}
-.price-breakdown{
-  background:white;border:1px solid var(--border);
-  border-radius:16px;padding:17px;margin:15px 0;
-}
-.price-breakdown h4{margin:0 0 12px;font-size:12px}
-.price-line{display:flex;justify-content:space-between;gap:10px;font-size:11px;margin:8px 0}
-.price-line span:last-child{font-weight:800;text-align:right}
-.price-total{border-top:1px solid var(--border);padding-top:12px;margin-top:12px;font-size:13px;font-weight:800}
-.deposit-line{color:var(--sage)}
-.deposit-line span:last-child{color:var(--sage)}
-.info-note{
-  padding:12px 14px;border-radius:11px;
-  background:var(--sage-light);color:#31594D;
-  font-size:10px;margin:12px 0;
-}
-.warning-note{background:#FAEDE4;color:#88442F}
-.voucher-pill{
-  display:none;padding:10px 13px;margin-bottom:15px;
-  border-radius:10px;background:#EEE5D8;
-  color:var(--ink);font-size:10px;font-weight:800;
-  width:100%;text-align:left;border:0;
-}
-.voucher-pill.show{display:block}
-.payment-card{
-  background:linear-gradient(135deg,#263D35,#3A6B5C);
-  color:white;padding:22px;border-radius:18px;margin-bottom:15px;
-  position:relative;overflow:hidden;
-}
-.payment-card::after{
-  content:"";position:absolute;width:180px;height:180px;
-  right:-70px;bottom:-90px;border-radius:50%;
-  border:1px solid rgba(255,255,255,.15);
-  box-shadow:0 0 0 25px rgba(255,255,255,.035),0 0 0 50px rgba(255,255,255,.025);
-}
-.payment-card h3{font:600 24px var(--font-heading);margin:0 0 15px}
-.payment-card .label{font-size:9px;color:#C8D8CF;letter-spacing:1px}
-.payment-card .account{font-size:15px;font-weight:800;margin-bottom:10px}
-.copy-btn{
-  position:relative;z-index:2;
-  background:white;color:var(--sage);border:0;
-  border-radius:9px;padding:9px 13px;font-size:10px;font-weight:800;
-}
-.qr-placeholder{
-  width:105px;height:105px;border-radius:10px;
-  background:repeating-conic-gradient(#fff 0% 25%,#263D35 0% 50%) 0/14px 14px;
-  border:7px solid white;margin:14px 0;
-  display:grid;place-items:center;color:white;
-}
-.qr-placeholder span{
-  background:var(--sage);padding:5px;border-radius:4px;
-  font-size:9px;font-weight:800;
-}
-.upload-box{
-  padding:20px;border:2px dashed #C9B9A9;
-  border-radius:15px;background:white;text-align:center;
-}
-.upload-box input{font-size:11px;max-width:100%}
-.upload-preview{max-width:100%;max-height:230px;object-fit:contain;margin:15px auto;border-radius:10px;display:none}
-.remove-upload{display:none;font-size:11px;margin:8px auto}
-.hold-countdown{font-size:13px;font-weight:800;color:var(--terracotta);margin:12px 0}
-.step-two{display:none}
-.step-two.active{display:block}
-.step-one.hidden{display:none}
-.step-one{display:block}
-.saved-hint{font-size:10px;color:var(--muted);margin-top:8px}
-
-/* VOUCHER */
-.modal-overlay{
-  position:fixed;inset:0;background:rgba(20,16,12,.72);
-  z-index:700;display:none;align-items:center;
-  justify-content:center;padding:15px;
-}
-.modal-overlay.open{display:flex}
-.voucher-modal{
-  width:min(540px,100%);max-height:92dvh;
-  overflow-y:auto;background:var(--sand);
-  border-radius:22px;padding:20px;
-}
-.voucher-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}
-.voucher-actions .btn{font-size:10px;padding:10px}
-.voucher-paper{
-  background:white;border:1px solid var(--border);
-  padding:25px;border-radius:13px;color:var(--ink);
-}
-.voucher-brand{text-align:center;border-bottom:1px dashed var(--border);padding-bottom:15px}
-.voucher-brand h2{font:700 26px var(--font-heading);margin:4px}
-.voucher-id{
-  background:var(--sage-light);color:var(--sage);
-  padding:8px;border-radius:8px;font-size:11px;
-  font-weight:800;text-align:center;margin:15px 0;
-}
-.voucher-paper h3{font:600 21px var(--font-heading);margin:10px 0}
-.voucher-details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
-.voucher-detail small{display:block;color:var(--muted);font-size:9px}
-.voucher-detail strong{font-size:11px;overflow-wrap:anywhere}
-.voucher-summary{border-top:1px dashed var(--border);padding-top:12px}
-.voucher-summary p{font-size:11px;margin:6px 0}
-.voucher-note{background:#F3EFE8;padding:12px;border-radius:9px;font-size:10px;margin-top:15px}
-.voucher-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:10px;color:var(--sage);font-weight:800}
-.voucher-close{width:100%;margin-top:8px}
-.toast{
-  position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
-  background:var(--ink);color:white;padding:12px 20px;
-  border-radius:30px;font-size:11px;font-weight:700;
-  z-index:900;opacity:0;pointer-events:none;transition:.25s;
-  width:max-content;max-width:90%;
-}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-.empty-state{text-align:center;padding:30px;color:var(--muted)}
-@media(max-width:850px){
- .hero-search{grid-template-columns:1fr 1fr}
- .hero-search .btn{grid-column:span 2}
- .intro-grid{gap:30px}
-}
-@media(max-width:600px){
- .container{width:min(100% - 30px,1160px)}
- .topbar{height:63px;top:27px}
- .brand-name{font-size:14px}
- .brand-sub{font-size:8px}
- .nav-book{display:none}
- .hero{min-height:690px;background-position:58% center}
- .hero-content{padding:65px 0}
- .hero h1{font-size:51px}
- .hero p{font-size:13px}
- .hero-search{grid-template-columns:1fr 1fr;gap:10px;padding:13px}
- .hero-search .field label{font-size:9px}
- .hero-search .btn{grid-column:span 2}
- .section{padding:65px 0}
- .intro-grid{grid-template-columns:1fr;gap:25px}
- .intro-photo{height:280px}
- .stats{gap:22px}
- .facility-grid{grid-template-columns:1fr 1fr;gap:10px}
- .facility{padding:16px}
- .facility h3{font-size:12px}
- .facility p{font-size:10px}
- .stay-grid{grid-template-columns:1fr}
- .stay-image{height:220px}
- .stay-content{padding:19px}
- .stay-content h3{font-size:23px}
- .rule-list{grid-template-columns:1fr}
- .rules-card{padding:23px}
- .rules-card h2{font-size:30px}
- .map-card{padding:24px}
- .map-card h2{font-size:28px}
- .drawer{top:auto;bottom:0;height:94dvh;width:100%;border-radius:22px 22px 0 0;transform:translateY(105%)}
- .drawer.open{transform:translateY(0)}
- .drawer-header{border-radius:22px 22px 0 0;padding:13px 18px}
- .drawer-body{padding:17px 18px 130px}
- .drawer-footer{padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
- .form-grid{gap:8px}
- .voucher-modal{padding:12px}
- .voucher-paper{padding:17px}
- .voucher-actions{grid-template-columns:1fr 1fr}
-}
-@media(max-width:360px){
- .hero h1{font-size:43px}
- .brand-name{font-size:12px}
- .language-select{padding:7px 5px}
- .facility{padding:12px}
- .filter-tab{padding:9px 11px;font-size:10px}
-}
+.btn-primary{background:var(--fern);color:#fff}.btn-primary:hover{background:var(--fern-d)}
+.btn-accent{background:var(--chestnut-d);color:#fff}.btn-accent:hover{background:#7e4426}
+.btn-ghost{background:#fff;color:var(--fern);border-color:var(--fern)}
+.btn-sm{min-height:44px;padding:0 16px;font-size:.9rem}
+/* hero */
+.hero{position:relative;color:#fff;padding:56px 0 0}
+.hero-bg{position:absolute;inset:0;overflow:hidden;background:linear-gradient(160deg,var(--fern),#1f3a30 55%,var(--chestnut))}
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,36,33,.35),rgba(28,36,33,.72))}
+.hero .wrap{position:relative;z-index:1}
+.badge{display:inline-block;background:rgba(245,246,244,.18);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(6px);padding:6px 16px;border-radius:999px;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.4rem,8vw,4.8rem);margin:18px 0 14px;max-width:780px}
+.hero .lead{max-width:600px;font-size:1.05rem;color:#EEF1EE;margin-bottom:40px}
+.search{position:relative;background:#fff;color:var(--ink);border-radius:24px;box-shadow:var(--sh);padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:-60px}
+.search .btn{grid-column:1/-1}
+.fld{min-width:0}
+label,.lbl,legend{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:6px;letter-spacing:.02em;padding:0}
+input,select,textarea{width:100%;min-width:0;min-height:48px;padding:10px 14px;border:1.5px solid #C9D1CC;border-radius:12px;background:#fff;color:var(--ink);font:inherit}
+textarea{min-height:84px;resize:vertical}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0;accent-color:var(--fern)}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:#B3261E}
+.err{color:#B3261E;font-size:.84rem;font-weight:500;margin-top:6px}
+.search .err{grid-column:1/-1;margin:0}
+@media(min-width:900px){.search{grid-template-columns:1.25fr 1.25fr .7fr .7fr auto;align-items:end;padding:22px}.search .btn{grid-column:auto}}
+/* sections */
+section{scroll-margin-top:100px}
+.sec{padding:72px 0 8px}
+.sec h2{font-size:clamp(2rem,5vw,3rem);color:var(--fern)}
+.sec .sub{color:var(--muted);margin:8px 0 28px;max-width:620px}
+.facil{padding-top:120px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:#fff;border-radius:22px;box-shadow:var(--sh);overflow:hidden}
+.fac{padding:22px}
+.fac .ic{width:48px;height:48px;border-radius:14px;background:#E6EDE9;color:var(--fern);display:grid;place-items:center;margin-bottom:12px}
+.fac svg{width:26px;height:26px}
+.fac h3{font-size:1.4rem;margin-bottom:4px}
+.fac p{color:var(--muted);font-size:.92rem}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;white-space:nowrap;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:600 .9rem var(--sans);color:var(--ink);cursor:pointer}
+.tab[aria-selected=true]{background:var(--fern);border-color:var(--fern);color:#fff}
+.fitnote{color:var(--chestnut-d);font-weight:600;font-size:.9rem;margin:6px 0 14px}
+.ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#DDE4E0,var(--fern) 62%,var(--chestnut))}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:center}
+.cb{padding:18px;display:flex;flex-direction:column;gap:8px}
+.cb h3{font-size:1.55rem;color:var(--ink)}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#E6EDE9;color:var(--fern-d);font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:999px}
+.chip.no{background:#FBE9E4;color:#8C2F1E}.chip.ok{background:#FBF1EB;color:var(--chestnut-d)}
+.cb .beds{font-weight:600;font-size:.92rem}
+.cb .feat{color:var(--muted);font-size:.9rem;flex:1}
+.price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:6px}
+.price strong{font:700 1.9rem var(--serif);color:var(--fern)}
+.price span{color:var(--muted);font-size:.9rem}
+.price small{flex-basis:100%;color:var(--chestnut-d);font-weight:600;font-size:.78rem}
+.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);padding:72px 16px 0}
+@media(min-width:800px){.two{grid-template-columns:1fr 1fr}}
+.panel{padding:26px}
+.panel h2{font-size:2rem;color:var(--fern);margin-bottom:14px}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rules li{position:relative;padding-left:30px}
+.rules li::before{content:"";position:absolute;left:0;top:.35em;width:16px;height:16px;border-radius:50%;background:var(--chestnut);box-shadow:inset 0 0 0 4px #fff,0 0 0 2px var(--chestnut)}
+.panel .addr{color:var(--muted);margin-bottom:18px}
+.navbtns{display:grid;gap:10px}
+footer{margin-top:72px;background:var(--ink);color:#E9ECEA;padding:36px 0;text-align:center}
+footer a{color:#F0C9B3}
+footer p+p{margin-top:6px;font-size:.9rem}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+/* overlay + modals */
+.overlay{position:fixed;inset:0;background:rgba(28,36,33,.55);z-index:90;opacity:0;transition:opacity .28s}
+.overlay.open{opacity:1}
+.drawer{position:fixed;z-index:100;left:0;right:0;bottom:0;height:94vh;height:94dvh;background:var(--mist);border-radius:24px 24px 0 0;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .3s ease;box-shadow:0 -10px 40px rgba(0,0,0,.28)}
+.drawer.open{transform:none}
+@media(min-width:900px){.drawer{left:auto;top:0;height:100%;width:540px;border-radius:24px 0 0 24px;transform:translateX(100%)}.drawer.open{transform:none}}
+.d-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.d-head h2{font-size:1.7rem;color:var(--fern)}
+.x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--ink)}
+.d-body{flex:1;overflow-y:auto;padding:14px 16px 24px;overscroll-behavior:contain}
+.d-foot{border-top:1px solid var(--line);background:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.d-foot .btn{flex:1 1 150px}
+.f-sum{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.f-sum span{font-size:.75rem;color:var(--muted)}.f-sum b{font-size:1.35rem;color:var(--fern)}.f-sum small{font-size:.72rem;color:var(--chestnut-d)}
+.pill{display:flex;width:100%;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--chestnut);background:#FBF1EB;color:var(--chestnut-d);font:600 .85rem var(--sans);cursor:pointer;text-align:left;margin-bottom:12px}
+.steps{list-style:none;display:flex;gap:10px;margin:0 0 14px;padding:0}
+.steps li{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.steps li span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1.5px solid var(--line)}
+.steps li.on{color:var(--fern)}.steps li.on span{background:var(--fern);color:#fff;border-color:var(--fern)}
+.steps li em{font-style:normal}
+.steps li+li::before{content:"";width:28px;height:2px;background:var(--line);margin-right:2px}
+.banner{background:#FBE9E4;color:#8C2F1E;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-weight:600;font-size:.9rem}
+.blk{background:#fff;border-radius:18px;padding:14px;margin:0 0 12px;border:0;min-width:0}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nights{font-weight:700;color:var(--fern);margin-top:8px;font-size:.9rem}
+.tiers{display:grid;gap:8px}
+.tier,.addon{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;background:#fff;margin:0;color:var(--ink);font-size:1rem;letter-spacing:0}
+.tier input,.addon input{margin-top:5px;width:20px;height:20px;flex:none}
+.tier:has(input:checked),.addon:has(input:checked){border-color:var(--fern);background:#F0F5F2}
+.tier b,.addon b{display:block;font-size:.95rem}
+.tier small,.addon small{display:block;color:var(--muted);font-weight:400;font-size:.8rem;line-height:1.4;margin-top:2px}
+.tier em{display:block;font-style:normal;font-weight:700;color:var(--chestnut-d);font-size:.85rem;margin-top:4px}
+.addon-row{margin-bottom:8px}
+.addon .a-t{flex:1;min-width:0}
+.stp{display:flex;align-items:center;gap:6px}
+.sb{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--fern);background:#fff;color:var(--fern);font:600 1.3rem var(--sans);cursor:pointer;display:grid;place-items:center;line-height:1}
+.sb:disabled{opacity:.35;cursor:not-allowed}
+.stp output{min-width:28px;text-align:center;font-weight:700}
+.qrow{display:flex;justify-content:flex-end;padding:6px 4px 0}
+.ctr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}
+.ctr>span{font-weight:600}
+.hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+.bd .r{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.bd .r span{min-width:0}
+.bd small{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
+.bd .r b{white-space:nowrap}
+.bd .tot{font-size:1.1rem;color:var(--fern)}
+.bd .dep{background:#FBF1EB;border:1px dashed var(--chestnut);border-radius:12px;padding:10px 12px;margin-top:10px;color:var(--chestnut-d)}
+.sum h3{font-size:1.4rem;color:var(--fern);margin-bottom:4px}
+.pay{background:linear-gradient(150deg,var(--fern),var(--fern-d));color:#fff;border-radius:22px;padding:18px;margin-bottom:12px}
+.pay h3{font-size:1.5rem;margin-bottom:12px}
+.qr{width:150px;height:150px;background:#fff;border-radius:14px;padding:8px;margin:0 auto 14px}
+.qr svg{width:100%;height:100%}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.2);flex-wrap:wrap}
+.prow span{font-size:.82rem;opacity:.9}
+.prow b{font-size:1.02rem;word-break:break-word}
+.prow .btn{min-height:44px;padding:0 16px}
+.demo{margin-top:10px;font-size:.8rem;background:rgba(255,255,255,.15);padding:6px 10px;border-radius:10px}
+.notice{background:#FBF1EB;border-left:4px solid var(--chestnut);padding:10px 14px;border-radius:8px;font-weight:600;font-size:.9rem;margin-bottom:12px;color:var(--chestnut-d)}
+.hold{background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hold b{font:700 1.5rem var(--serif);letter-spacing:.05em}
+.drop{display:grid;place-items:center;min-height:96px;border:2px dashed var(--fern);border-radius:16px;background:#F0F5F2;cursor:pointer;color:var(--fern);font-weight:600;text-align:center;padding:12px;margin:0;font-size:.95rem;letter-spacing:0}
+.drop:focus-within{outline:3px solid var(--chestnut);outline-offset:2px}
+.prev{position:relative;margin-top:10px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.prev img{width:100%;max-height:260px;object-fit:contain;background:#f0f0f0}
+.prev .btn{position:absolute;right:8px;top:8px;min-height:44px;padding:0 14px;font-size:.85rem}
+.chat{font-size:.9rem;margin:12px 0 8px}
+.chat a{color:var(--fern);font-weight:700}
+.wanote{font-size:.82rem;color:var(--muted);background:#fff;border-radius:12px;padding:10px 12px}
+/* voucher */
+.vmodal{position:fixed;z-index:100;top:50%;left:50%;width:min(580px,calc(100% - 20px));max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);background:var(--mist);border-radius:24px;transform:translate(-50%,-47%) scale(.98);opacity:0;transition:transform .28s,opacity .28s;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.vmodal.open{transform:translate(-50%,-50%);opacity:1}
+.v-bar{display:flex;justify-content:flex-end;padding:8px 10px 0}
+.v-scroll{overflow-y:auto;padding:4px 14px 18px}
+.v-card{background:#fff;border-radius:18px;padding:20px;border-top:6px solid var(--chestnut);color:var(--ink)}
+.v-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.eyebrow{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--chestnut-d);font-weight:700}
+.v-head h2{font-size:2rem;color:var(--fern)}
+.v-id small{display:block;font-size:.7rem;color:var(--muted)}.v-id b{font-size:.98rem;letter-spacing:.04em}
+.v-demo{display:inline-block;margin:10px 0;background:#F0F5F2;color:var(--fern-d);font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.v-grid{margin:0 0 12px;display:grid;gap:0}
+.v-grid div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr);gap:10px;padding:7px 0;border-bottom:1px solid #EDF0EE}
+.v-grid dt{color:var(--muted);font-size:.82rem}.v-grid dd{margin:0;font-weight:600;font-size:.92rem;word-break:break-word}
+.v-note{background:#FBF1EB;border-radius:12px;padding:10px 12px;font-size:.88rem;margin:12px 0;color:var(--chestnut-d);font-weight:600}
+.v-links{display:flex;gap:14px;flex-wrap:wrap}
+.v-links a{color:var(--fern);font-weight:700}
+.v-addr{font-size:.8rem;color:var(--muted);margin-top:8px}
+.v-act{display:grid;gap:10px;margin-top:14px}
+.v-act .hint{text-align:center}
+/* toasts */
+.toasts{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:200;display:grid;gap:8px;width:min(92vw,420px);pointer-events:none}
+.toast{background:var(--ink);color:#fff;padding:12px 16px;border-radius:14px;font-weight:600;font-size:.92rem;box-shadow:var(--sh);animation:tin .25s ease}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){
- *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
- .reveal{opacity:1;transform:none}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
-
 <body>
+<a class="skip" href="#main" id="skip" data-i18n="skip">Skip to content</a>
 
-<div class="sample-banner" data-i18n="sample">SAMPLE DESIGN · UNOFFICIAL DEMO</div>
-
-<header class="topbar">
-  <div class="container nav-inner">
-    <a href="#" class="brand" aria-label="Sabandar Leisure Rides and Chalets home">
-      <div class="brand-mark">S</div>
-      <div>
-        <div class="brand-name">Sabandar Leisure</div>
-        <div class="brand-sub">RIDES & CHALETS · TUARAN</div>
-      </div>
-    </a>
-    <div class="nav-actions">
-      <select class="language-select" id="languageSelect" aria-label="Select language">
-        <option value="en">EN</option>
-        <option value="ms">BM</option>
-        <option value="zh">中文</option>
-      </select>
-      <button class="btn btn-primary nav-book" onclick="openDrawer()" data-i18n="bookNow">Book Now</button>
+<div id="page">
+<header class="top">
+  <div class="sample" role="note" data-i18n="banner">Sample design · Unofficial demo</div>
+  <div class="bar"><div class="wrap">
+    <p class="brand">Puncak Bannag<br>Valley View</p>
+    <div class="lang" role="group" data-i18n-label="langLabel" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ms" aria-pressed="false">BM</button>
+      <button type="button" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
     </div>
-  </div>
+  </div></div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 <section class="hero">
- <div class="container hero-content">
-  <span class="hero-badge" data-i18n="heroBadge">SABANDAR BEACH · 35 MINS FROM KK</span>
-  <div class="eyebrow" style="color:#F3C5A8;margin-top:24px" data-i18n="heroEyebrow">YOUR COASTAL RANCH ESCAPE</div>
-  <h1 data-i18n="heroTitle">Where the<br>Coast Meets<br>Adventure.</h1>
-  <p data-i18n="heroDesc">Slow down by the sea, enjoy horseback rides and explore Sabah's coastal charm. Your next memorable escape starts here.</p>
-
-  <div class="hero-search">
-   <div class="field">
-    <label data-i18n="checkin">CHECK-IN</label>
-    <input type="date" id="searchCheckin">
-   </div>
-   <div class="field">
-    <label data-i18n="checkout">CHECK-OUT</label>
-    <input type="date" id="searchCheckout">
-   </div>
-   <div class="field">
-    <label data-i18n="adults">ADULTS</label>
-    <select id="searchAdults">
-      <option value="1">1</option><option value="2" selected>2</option>
-      <option value="3">3</option><option value="4">4</option>
-      <option value="5">5</option><option value="6">6</option>
-      <option value="7">7</option><option value="8">8</option>
-      <option value="9">9</option><option value="10">10</option>
-    </select>
-   </div>
-   <div class="field">
-    <label data-i18n="children">CHILDREN</label>
-    <select id="searchChildren">
-      <option value="0" selected>0</option><option value="1">1</option>
-      <option value="2">2</option><option value="3">3</option>
-      <option value="4">4</option><option value="5">5</option>
-      <option value="6">6</option><option value="7">7</option>
-      <option value="8">8</option><option value="9">9</option>
-    </select>
-   </div>
-   <button class="btn btn-primary" onclick="searchStays()" data-i18n="checkChalets">Check Chalets →</button>
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1518732714860-b62714ce0c59?auto=format&fit=crop&w=1600&q=85" alt="Misty Crocker Range valley at sunrise" data-i18n-alt="heroAlt" loading="lazy" onerror="this.style.display='none'"></div>
+  <div class="wrap">
+    <span class="badge" data-i18n="badge">Crocker Range · Tambunan Highlands</span>
+    <h1 data-i18n="heroH">Wake above the clouds in the Crocker Range</h1>
+    <p class="lead" data-i18n="heroP"></p>
+    <form class="search reveal" id="searchForm" novalidate aria-labelledby="searchT">
+      <h2 id="searchT" class="sr" data-i18n="searchTitle">Quick Stay Search</h2>
+      <div class="fld"><label for="h-ci" data-i18n="sCheckin">Check-In Date</label><input type="date" id="h-ci"></div>
+      <div class="fld"><label for="h-co" data-i18n="sCheckout">Check-Out Date</label><input type="date" id="h-co"></div>
+      <div class="fld"><label for="h-ad" data-i18n="adults">Adults</label><select id="h-ad"></select></div>
+      <div class="fld"><label for="h-ch" data-i18n="children">Children</label><select id="h-ch"></select></div>
+      <button type="submit" class="btn btn-accent" data-i18n="searchBtn">Check Valley Stays</button>
+      <p class="err" id="heroErr" role="alert" hidden></p>
+    </form>
   </div>
-  <p class="hero-footnote" data-i18n="heroFootnote">Beautiful coastal stays · Family adventures · Tuaran, Sabah</p>
- </div>
 </section>
 
-<section class="section">
- <div class="container intro-grid reveal">
-  <div class="intro-photo">
-   <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1000&q=85" alt="Relaxing tropical coastal resort atmosphere" loading="lazy" onerror="this.style.display='none'">
+<section class="sec facil wrap" aria-labelledby="facT">
+  <h2 id="facT" class="reveal" data-i18n="facTitle">Valley Facilities</h2>
+  <p class="sub reveal" data-i18n="facSub"></p>
+  <div class="grid">
+    <article class="card fac reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 5v3M4.5 9.5l2 2M19.5 9.5l-2 2"/></svg></div><h3 data-i18n="f1t"></h3><p data-i18n="f1d"></p></article>
+    <article class="card fac reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/></svg></div><h3 data-i18n="f2t"></h3><p data-i18n="f2d"></p></article>
+    <article class="card fac reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/></svg></div><h3 data-i18n="f3t"></h3><p data-i18n="f3d"></p></article>
+    <article class="card fac reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div><h3 data-i18n="f4t"></h3><p data-i18n="f4d"></p></article>
+    <article class="card fac reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9.5 16.5V8h3.2a2.7 2.7 0 0 1 0 5.4H9.5"/></svg></div><h3 data-i18n="f5t"></h3><p data-i18n="f5d"></p></article>
+    <article class="card fac reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16 0 10-6 16-16 16zM4 20l9-9"/></svg></div><h3 data-i18n="f6t"></h3><p data-i18n="f6d"></p></article>
   </div>
-  <div class="intro-copy">
-   <div class="eyebrow" data-i18n="introEyebrow">A LITTLE CLOSER TO NATURE</div>
-   <h2 data-i18n="introTitle">Discover the Sabandar Way of Life.</h2>
-   <p data-i18n="introText">A coastal hideaway where open skies, refreshing sea breezes and countryside adventures come together. Whether you're planning a romantic getaway or a gathering with family and friends, find your perfect space at Sabandar.</p>
-   <div class="stats">
-    <div class="stat"><strong>35 min</strong><span data-i18n="statDistance">From Kota Kinabalu</span></div>
-    <div class="stat"><strong>4</strong><span data-i18n="statStays">Stay options</span></div>
-    <div class="stat"><strong>10</strong><span data-i18n="statGuests">Max villa guests</span></div>
-   </div>
-  </div>
- </div>
 </section>
 
-<section class="section facilities-section">
- <div class="container">
-  <div class="section-heading reveal">
-   <div class="eyebrow" data-i18n="facilityEyebrow">MORE THAN JUST A STAY</div>
-   <h2 data-i18n="facilityTitle">Little Things, Big Adventures.</h2>
-   <p data-i18n="facilityDesc">Make every moment count with experiences and comforts for everyone.</p>
+<section class="sec wrap" id="stays" aria-labelledby="stT">
+  <h2 id="stT" class="reveal" data-i18n="staysTitle">Choose Your Valley Stay</h2>
+  <p class="sub reveal" data-i18n="staysSub"></p>
+  <div class="tabs" id="tabs" role="tablist" data-i18n-label="tabsLabel" aria-label="Filter stays">
+    <button class="tab" role="tab" id="tab-all" data-f="all" aria-selected="true" aria-controls="cards" tabindex="0" data-i18n="tabAll"></button>
+    <button class="tab" role="tab" id="tab-couple" data-f="couple" aria-selected="false" aria-controls="cards" tabindex="-1" data-i18n="tabCouple"></button>
+    <button class="tab" role="tab" id="tab-fam" data-f="fam" aria-selected="false" aria-controls="cards" tabindex="-1" data-i18n="tabFam"></button>
   </div>
-  <div class="facility-grid">
-   <article class="facility reveal">
-    <div class="icon-box"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></div>
-    <h3 data-i18n="facility1">Private Sabandar Beach Access</h3><p data-i18n="facility1d">Enjoy coastal sunsets and sea views, weather permitting.</p>
-   </article>
-   <article class="facility reveal">
-    <div class="icon-box"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 19h18M5 19l2-7 5-3 5 3 2 7M8 12l-2-5 4-3 5 3-1 4M12 9l3-2"/></svg></div>
-    <h3 data-i18n="facility2">Horseback Riding & Cowboy Town</h3><p data-i18n="facility2d">Discover a countryside-style riding experience.</p>
-   </article>
-   <article class="facility reveal">
-    <div class="icon-box"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-2-7h-4l-3 4m7-4 3-3m-5 3-2-3"/></svg></div>
-    <h3 data-i18n="facility3">ATV Beach & Mangrove Trails</h3><p data-i18n="facility3d">Explore coastal landscapes with guided rides.</p>
-   </article>
-   <article class="facility reveal">
-    <div class="icon-box"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11h18M5 11l2-7h10l2 7M5 11v9h14v-9M9 15h6"/></svg></div>
-    <h3 data-i18n="facility4">Halal Café & BBQ Patio</h3><p data-i18n="facility4d">Enjoy a relaxed meal and outdoor BBQ atmosphere.</p>
-   </article>
-   <article class="facility reveal">
-    <div class="icon-box"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 17h18l-2-7H5l-2 7Zm3 0v3m12-3v3M7 10l2-5h6l2 5"/></svg></div>
-    <h3 data-i18n="facility5">Free Gated Parking</h3><p data-i18n="facility5d">Convenient parking within the property grounds.</p>
-   </article>
-   <article class="facility reveal">
-    <div class="icon-box"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v16H4zM8 8h8v8H8zM12 2v2m0 16v2"/></svg></div>
-    <h3 data-i18n="facility6">Air-Conditioned En-Suite Chalets</h3><p data-i18n="facility6d">Comfortable private accommodation with hot showers.</p>
-   </article>
-  </div>
- </div>
+  <p class="fitnote" id="fitNote" aria-live="polite" hidden></p>
+  <div class="grid" id="cards" role="tabpanel" aria-labelledby="tab-all"></div>
 </section>
 
-<section class="section" id="stays">
- <div class="container">
-  <div class="section-heading reveal">
-   <div class="eyebrow" data-i18n="stayEyebrow">FIND YOUR PERFECT STAY</div>
-   <h2 data-i18n="stayTitle">A Place for Every Kind of Escape.</h2>
-   <p data-i18n="stayDesc">Choose your coastal hideaway and let the good times begin.</p>
-  </div>
-  <div class="filter-tabs" role="tablist" aria-label="Filter chalets">
-   <button class="filter-tab active" role="tab" aria-selected="true" data-filter="all" data-i18n="filterAll" onclick="filterStays('all',this)">All Chalets</button>
-   <button class="filter-tab" role="tab" aria-selected="false" data-filter="couple" data-i18n="filterCouple" onclick="filterStays('couple',this)">Couple Chalets (2 Pax)</button>
-   <button class="filter-tab" role="tab" aria-selected="false" data-filter="family" data-i18n="filterFamily" onclick="filterStays('family',this)">Family Chalets & Villas (4–10 Pax)</button>
-  </div>
-  <div class="stay-grid" id="stayGrid"></div>
- </div>
-</section>
-
-<section class="section rules-section">
- <div class="container">
-  <div class="rules-card reveal">
-   <div class="eyebrow" style="color:#E9C3A9" data-i18n="rulesEyebrow">GOOD TO KNOW BEFORE YOU GO</div>
-   <h2 data-i18n="rulesTitle">A Few Things to Keep in Mind.</h2>
-   <div class="rule-list" id="rulesList"></div>
-  </div>
- </div>
-</section>
-
-<section class="map-section">
- <div class="container map-card reveal">
-  <div>
-   <div class="eyebrow" data-i18n="locationEyebrow">FIND YOUR WAY HERE</div>
-   <h2 data-i18n="locationTitle">Meet Us in Sabandar.</h2>
-   <p data-i18n="address">Kampung Sabandar, 89200 Tuaran, Sabah, Malaysia</p>
-   <p data-i18n="distanceText">Approximately 35 minutes from Kota Kinabalu City.</p>
-  </div>
-  <div class="map-actions">
-   <a class="btn btn-dark" id="googleMapsLink" target="_blank" rel="noopener" data-i18n="googleMaps">Open in Google Maps ↗</a>
-   <a class="btn btn-sage" id="wazeLink" target="_blank" rel="noopener" data-i18n="waze">Open in Waze ↗</a>
-  </div>
- </div>
-</section>
+<div class="wrap two">
+  <article class="card panel reveal" aria-labelledby="hrT">
+    <h2 id="hrT" data-i18n="hrTitle">House Rules</h2>
+    <ul class="rules" id="rules"></ul>
+  </article>
+  <article class="card panel reveal" aria-labelledby="locT">
+    <h2 id="locT" data-i18n="locTitle">Find Us</h2>
+    <p class="addr">Kampung Bannag, Jalan Tambunan–Penampang (Crocker Range Highlands), 89650 Tambunan, Sabah, Malaysia</p>
+    <p class="addr" data-i18n="locP"></p>
+    <div class="navbtns">
+      <a class="btn btn-primary" id="btnMaps" target="_blank" rel="noopener" href="#" data-i18n="openMaps">Open in Google Maps</a>
+      <a class="btn btn-ghost" id="btnWaze" target="_blank" rel="noopener" href="#" data-i18n="openWaze">Open in Waze</a>
+    </div>
+  </article>
+</div>
 </main>
 
 <footer>
- <div class="container">
-  <div class="footer-inner">
-   <div>
-    <div class="brand-name">Sabandar Leisure Rides & Chalets</div>
-    <p data-i18n="address">Kampung Sabandar, 89200 Tuaran, Sabah, Malaysia</p>
-   </div>
-   <div>
-    <p data-i18n="contactLabel">Have questions or want to check availability?</p>
-    <a href="https://wa.me/601110103855" target="_blank" rel="noopener">WhatsApp +60 11-1010 3855</a>
-   </div>
+  <div class="wrap">
+    <p data-i18n="footCredit">Interactive Web Demo crafted by @_HSTUDIO24</p>
+    <p>Kampung Bannag, Jalan Tambunan–Penampang, 89650 Tambunan, Sabah, Malaysia</p>
+    <p>WhatsApp: <a id="fWa" target="_blank" rel="noopener" href="#">+60 11-2520 8944</a></p>
+    <p data-i18n="footDisc"></p>
   </div>
-  <div class="footer-credit" data-i18n="footerCredit">Interactive Web Demo crafted by @_HSTUDIO24 · Unofficial sample design</div>
- </div>
 </footer>
+</div><!-- /page -->
+
+<div class="overlay" id="overlay" hidden></div>
 
 <!-- BOOKING DRAWER -->
-<div class="overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
-<aside class="drawer" id="bookingDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerHeading" aria-hidden="true">
- <div class="drawer-header">
-  <div>
-   <div class="eyebrow" data-i18n="bookingEyebrow">YOUR COASTAL ESCAPE</div>
-   <div class="drawer-title" id="drawerHeading" data-i18n="bookingTitle">Plan Your Stay</div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden tabindex="-1">
+  <div class="d-head">
+    <h2 id="dTitle" data-i18n="dTitle">Book Your Stay</h2>
+    <button type="button" class="x" id="dClose" data-i18n-label="close" aria-label="Close">×</button>
   </div>
-  <button class="close-btn" onclick="closeDrawer()" aria-label="Close booking">×</button>
- </div>
- <div class="drawer-progress">
-  <div class="progress-step active" id="progress1"></div>
-  <div class="progress-step" id="progress2"></div>
- </div>
- <div class="drawer-body">
-  <button class="voucher-pill" id="savedVoucherPill" onclick="reopenSavedVoucher()">Saved Voucher · View</button>
+  <div class="d-body" id="dBody">
+    <button type="button" class="pill" id="vPill" hidden></button>
+    <ol class="steps">
+      <li id="si1" class="on"><span>1</span><em data-i18n="stepI1">Details</em></li>
+      <li id="si2"><span>2</span><em data-i18n="stepI2">Payment</em></li>
+    </ol>
+    <p class="banner" id="banner" role="alert" hidden></p>
 
-  <div class="step-one" id="stepOne">
-   <section class="drawer-section">
-    <h3 data-i18n="selectChalet">1. Choose Your Chalet</h3>
-    <div id="unitChoices"></div>
-   </section>
+    <form id="step1" novalidate autocomplete="on">
+      <div class="blk"><label for="f-unit" data-i18n="lblUnit">Stay</label><select id="f-unit"></select></div>
+      <fieldset class="blk"><legend data-i18n="lblTier">Rate tier</legend>
+        <div class="tiers">
+          <label class="tier"><input type="radio" name="tier" value="saver" checked><span><b data-i18n="t_saver"></b><small data-i18n="td_saver"></small><em id="tp-saver"></em></span></label>
+          <label class="tier"><input type="radio" name="tier" value="flex"><span><b data-i18n="t_flex"></b><small data-i18n="td_flex"></small><em id="tp-flex"></em></span></label>
+        </div>
+      </fieldset>
+      <fieldset class="blk"><legend data-i18n="lblAddons">Add-ons</legend><div id="addons"></div></fieldset>
+      <div class="blk">
+        <div class="g2">
+          <div class="fld"><label for="f-ci" data-i18n="sCheckin"></label><input type="date" id="f-ci"></div>
+          <div class="fld"><label for="f-co" data-i18n="sCheckout"></label><input type="date" id="f-co"></div>
+        </div>
+        <p class="nights" id="nights" aria-live="polite"></p>
+        <p class="err" id="err-in" role="alert" hidden></p>
+        <p class="err" id="err-out" role="alert" hidden></p>
+      </div>
+      <fieldset class="blk"><legend data-i18n="lblGuests">Guests</legend>
+        <div class="ctr"><span id="lad" data-i18n="adults"></span><div class="stp"><button type="button" class="sb" id="adm" data-c="ad:-1" data-i18n-label="dec" aria-label="Decrease" aria-describedby="lad">−</button><output id="v-ad" aria-labelledby="lad">2</output><button type="button" class="sb" id="adp" data-c="ad:1" data-i18n-label="inc" aria-label="Increase" aria-describedby="lad">+</button></div></div>
+        <div class="ctr"><span id="lch" data-i18n="children"></span><div class="stp"><button type="button" class="sb" id="chm" data-c="ch:-1" data-i18n-label="dec" aria-label="Decrease" aria-describedby="lch">−</button><output id="v-ch" aria-labelledby="lch">0</output><button type="button" class="sb" id="chp" data-c="ch:1" data-i18n-label="inc" aria-label="Increase" aria-describedby="lch">+</button></div></div>
+        <p class="hint" id="capHint"></p>
+        <p class="err" id="err-guests" role="alert" hidden></p>
+      </fieldset>
+      <div class="blk">
+        <div class="fld"><label for="f-name" data-i18n="lblName">Guest Full Name</label><input id="f-name" autocomplete="name" required aria-required="true" data-i18n-ph="phName" placeholder="Your full name"><p class="err" id="err-name" role="alert" hidden></p></div>
+        <div class="fld" style="margin-top:10px"><label for="f-phone" data-i18n="lblPhone">WhatsApp Number</label><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" required aria-required="true" placeholder="012-345 6789"><p class="err" id="err-phone" role="alert" hidden></p></div>
+        <div class="fld" style="margin-top:10px"><label for="f-arr" data-i18n="lblArr">Arrival Time</label><input id="f-arr" type="time"></div>
+        <div class="fld" style="margin-top:10px"><label for="f-notes" data-i18n="lblNotes">Notes</label><textarea id="f-notes" data-i18n-ph="phNotes" placeholder="Special requests"></textarea></div>
+      </div>
+      <section class="blk sum" aria-live="polite"><h3 data-i18n="sumTitle">Price Summary</h3><div class="bd" id="bd"></div></section>
+    </form>
 
-   <section class="drawer-section">
-    <h3 data-i18n="selectRate">2. Select Your Rate</h3>
-    <div class="rate-options" id="rateOptions"></div>
-   </section>
-
-   <section class="drawer-section">
-    <h3 data-i18n="travelDates">3. Your Travel Dates</h3>
-    <div class="form-grid">
-     <div class="form-field" id="checkinField">
-      <label for="bookingCheckin" data-i18n="checkin">Check-In</label>
-      <input type="date" id="bookingCheckin">
-      <div class="error" data-i18n="errCheckin">Please select a valid check-in date.</div>
-     </div>
-     <div class="form-field" id="checkoutField">
-      <label for="bookingCheckout" data-i18n="checkout">Check-Out</label>
-      <input type="date" id="bookingCheckout">
-      <div class="error" data-i18n="errCheckout">Check-out must be at least one night later.</div>
-     </div>
-    </div>
-    <div class="info-note" id="nightsLabel">1 night</div>
-   </section>
-
-   <section class="drawer-section">
-    <h3 data-i18n="guestDetails">4. Guests & Contact Details</h3>
-    <div class="counter-row">
-     <strong data-i18n="adults">Adults</strong>
-     <div class="counter-controls">
-      <button onclick="changeGuest('adults',-1)" aria-label="Decrease adults">−</button>
-      <span id="adultCount">2</span>
-      <button onclick="changeGuest('adults',1)" aria-label="Increase adults">+</button>
-     </div>
-    </div>
-    <div class="counter-row">
-     <strong data-i18n="children">Children</strong>
-     <div class="counter-controls">
-      <button onclick="changeGuest('children',-1)" aria-label="Decrease children">−</button>
-      <span id="childCount">0</span>
-      <button onclick="changeGuest('children',1)" aria-label="Increase children">+</button>
-     </div>
-    </div>
-    <div class="small" id="capacityNote"></div>
-    <div class="form-field" id="nameField" style="margin-top:14px">
-     <label for="guestName" data-i18n="fullName">Guest Full Name *</label>
-     <input type="text" id="guestName" autocomplete="name" data-i18n-placeholder="namePlaceholder" placeholder="Enter your full name">
-     <div class="error" data-i18n="errName">Please enter your full name.</div>
-    </div>
-    <div class="form-field" id="phoneField">
-     <label for="guestPhone" data-i18n="whatsappNumber">WhatsApp Number *</label>
-     <input type="tel" id="guestPhone" autocomplete="tel" placeholder="+60 12-345 6789">
-     <div class="error" data-i18n="errPhone">Enter a valid Malaysian mobile number.</div>
-    </div>
-    <div class="form-grid">
-     <div class="form-field">
-      <label for="arrivalTime" data-i18n="arrivalTime">Estimated Arrival Time</label>
-      <select id="arrivalTime">
-       <option value="2:00 PM" data-i18n="arrivalDefault">2:00 PM onwards</option>
-       <option value="3:00 PM">3:00 PM</option>
-       <option value="4:00 PM">4:00 PM</option>
-       <option value="5:00 PM">5:00 PM</option>
-       <option value="6:00 PM">6:00 PM</option>
-       <option value="7:00 PM">7:00 PM</option>
-       <option value="Other" data-i18n="otherTime">Other / To confirm</option>
-      </select>
-     </div>
-     <div class="form-field">
-      <label for="bookingNotes" data-i18n="notes">Special Requests / Notes</label>
-      <input type="text" id="bookingNotes" data-i18n-placeholder="notesPlaceholder" placeholder="Anything we should know?">
-     </div>
-    </div>
-   </section>
-
-   <section class="drawer-section">
-    <h3 data-i18n="addOnsTitle">5. Enhance Your Stay</h3>
-    <div id="addonChoices"></div>
-    <div class="info-note" data-i18n="rideNotice">Subject to age/weight limits, safety briefing and weather. We confirm the slot on WhatsApp.</div>
-   </section>
-
-   <section class="drawer-section">
-    <div class="price-breakdown" id="priceBreakdown"></div>
-   </section>
+    <section id="step2" hidden aria-labelledby="payT">
+      <div class="hold" id="holdBox" role="timer" hidden><span data-i18n="hold"></span><b id="holdTime">02:00:00</b></div>
+      <div class="pay">
+        <h3 id="payT" data-i18n="payTitle">Pay via DuitNow QR / Bank Transfer</h3>
+        <div class="qr" id="qr"></div>
+        <div class="prow"><span data-i18n="payAmount"></span><b id="payAmt"></b></div>
+        <div class="prow"><span data-i18n="payAcc"></span><b id="accName"></b></div>
+        <div class="prow"><span data-i18n="payNo"></span><b id="accNo"></b><button type="button" class="btn btn-ghost" id="copyAcc" data-i18n="copy">Copy</button></div>
+        <p class="demo" data-i18n="payDemo">Demo only — placeholder payment details</p>
+      </div>
+      <p class="notice" data-i18n="payNotice"></p>
+      <div class="blk">
+        <p class="lbl"><span data-i18n="slipTitle">Payment Slip Screenshot</span><span id="slipReq"> *</span> <span id="slipOpt" data-i18n="slipOpt"></span></p>
+        <label class="drop"><input type="file" id="slip" accept="image/*" class="vh"><span data-i18n="slipPick">Tap to upload slip image</span></label>
+        <div class="prev" id="prev" hidden><img id="prevImg" alt="Payment slip preview" data-i18n-alt="slipAlt"><button type="button" class="btn btn-accent" id="rmSlip" data-i18n="slipRemove">Remove</button></div>
+        <p class="err" id="err-slip" role="alert" hidden></p>
+      </div>
+      <p class="wanote" data-i18n="waNote"></p>
+      <p class="chat"><span data-i18n="chatQ"></span> <a id="chatLink" target="_blank" rel="noopener" href="#" data-i18n="chatLink"></a></p>
+    </section>
   </div>
-
-  <div class="step-two" id="stepTwo">
-   <section class="drawer-section">
-    <h3 data-i18n="paymentTitle">6. Payment Details</h3>
-    <div class="payment-card">
-     <div class="eyebrow" style="color:#D5B69C" data-i18n="duitnow">DUITNOW / BANK TRANSFER</div>
-     <h3 data-i18n="paymentInstructions">Make Your Payment</h3>
-     <div class="label" data-i18n="accountName">ACCOUNT NAME</div>
-     <div class="account" id="accountNameDisplay">Sabandar Leisure Rides & Chalets</div>
-     <div class="label" data-i18n="accountNumber">ACCOUNT NUMBER</div>
-     <div class="account" id="accountNumberDisplay">0000 0000 0000</div>
-     <button class="copy-btn" onclick="copyAccount()" data-i18n="copyAccount">Copy Account Number</button>
-     <div class="qr-placeholder" aria-label="Illustrative QR placeholder"><span>DEMO</span></div>
-     <div class="small" style="color:#E2E9E4" data-i18n="qrNote">Illustrative QR placeholder. No real payment can be made.</div>
-    </div>
-    <div class="info-note warning-note" data-i18n="fullPaymentNotice">100% full stay payment required to lock dates (no partial deposits).</div>
-    <div class="info-note" data-i18n="demoPayment">Demo only — placeholder payment details.</div>
-   </section>
-
-   <section class="drawer-section">
-    <h3 data-i18n="uploadTitle">7. Payment Slip Screenshot</h3>
-    <div class="upload-box">
-     <p style="font-size:12px;font-weight:800" data-i18n="uploadDesc">Upload your payment receipt</p>
-     <p class="small" data-i18n="uploadSub">Select an image of your payment confirmation.</p>
-     <input type="file" id="paymentSlip" accept="image/*">
-     <img id="uploadPreview" class="upload-preview" alt="Payment slip preview">
-     <button class="btn btn-outline remove-upload" id="removeUpload" onclick="removeSlip()" data-i18n="removeSlip">Remove Screenshot</button>
-    </div>
-    <div class="error" id="uploadError" style="display:none" data-i18n="errSlip">Please upload your payment slip screenshot.</div>
-   </section>
-
-   <div class="info-note" data-i18n="whatsappAttach">WhatsApp can't attach images automatically. After tapping Send, please attach your payment slip screenshot in the chat.</div>
-   <div id="holdTimerArea"></div>
+  <div class="d-foot" id="foot1">
+    <div class="f-sum"><span data-i18n="sumPay"></span><b id="fTotal">RM 0</b><small id="fDep"></small></div>
+    <button type="button" class="btn btn-primary" id="btnNext" data-i18n="continue">Continue to Payment</button>
   </div>
- </div>
-
- <div class="drawer-footer">
-  <div class="footer-summary">
-   <span class="small" data-i18n="onlinePayment">Amount to pay online</span>
-   <strong id="drawerTotal">RM 220</strong>
+  <div class="d-foot" id="foot2" hidden>
+    <button type="button" class="btn btn-ghost" id="btnBack" data-i18n="back">Back</button>
+    <button type="button" class="btn btn-accent" id="btnGen" data-i18n="gen">Generate Official Booking Voucher</button>
+    <p class="hint" id="slipHint" style="flex-basis:100%;margin:0"></p>
   </div>
-  <button class="btn btn-primary" id="drawerAction" onclick="continueBooking()" data-i18n="continuePayment">Continue to Payment →</button>
-  <button class="btn btn-outline" id="backAction" style="display:none;margin-top:8px;width:100%" onclick="backToStepOne()" data-i18n="backEdit">← Back to Edit Booking</button>
-  <div class="saved-hint" data-i18n="depositFooter">RM 100 refundable security deposit is payable on arrival, separately.</div>
- </div>
 </aside>
 
 <!-- VOUCHER MODAL -->
-<div class="modal-overlay" id="voucherOverlay" role="dialog" aria-modal="true" aria-labelledby="voucherHeading">
- <div class="voucher-modal">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-   <strong id="voucherHeading" data-i18n="voucherReady">Your Booking Voucher</strong>
-   <button class="close-btn" onclick="closeVoucher()" aria-label="Close voucher">×</button>
+<section class="vmodal" id="vModal" role="dialog" aria-modal="true" aria-labelledby="vTitle" hidden tabindex="-1">
+  <div class="v-bar"><button type="button" class="x" id="vClose" data-i18n-label="close" aria-label="Close">×</button></div>
+  <div class="v-scroll">
+    <div id="vWrap"></div>
+    <div class="v-act">
+      <button type="button" class="btn btn-primary" id="vSave" data-i18n="btnSave">Save Voucher (PNG)</button>
+      <button type="button" class="btn btn-ghost" id="vShare" data-i18n="btnShare">Share Voucher</button>
+      <a class="btn btn-accent" id="vWA" target="_blank" rel="noopener" href="#" data-i18n="btnWA">Send Booking to WhatsApp</a>
+      <button type="button" class="btn btn-ghost" id="vCopy" data-i18n="btnCopy">Copy Booking Summary</button>
+      <p class="hint" data-i18n="hintBrowser"></p>
+      <p class="wanote" data-i18n="waNote"></p>
+    </div>
   </div>
-  <div id="voucherPaper" class="voucher-paper"></div>
-  <div class="voucher-actions">
-   <button class="btn btn-primary" onclick="saveVoucherPNG()" data-i18n="savePNG">Save Voucher (PNG)</button>
-   <button class="btn btn-outline" onclick="shareVoucher()" data-i18n="shareVoucher">Share Voucher</button>
-   <button class="btn btn-sage" onclick="sendWhatsApp()" data-i18n="sendWhatsApp">Send Booking to WhatsApp</button>
-   <button class="btn btn-outline" onclick="copySummary()" data-i18n="copySummary">Copy Booking Summary</button>
-  </div>
-  <p class="small" data-i18n="downloadHint">Open in Chrome/Safari for downloads. In Instagram/TikTok browsers, use Copy Booking Summary.</p>
-  <button class="btn btn-outline voucher-close" onclick="closeVoucher()" data-i18n="close">Close</button>
- </div>
-</div>
+</section>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 
 <script>
-/* =========================================================
-   SABANDAR LEISURE RIDES & CHALETS
-   CENTRAL CONFIGURATION
-========================================================= */
-const CONFIG = {
-  WHATSAPP_NUMBER: '601110103855',
-  DEPOSIT: 100,
-  BOOKING_MODE: 'INSTANT_100',
-  ACCOUNT_NAME: 'Sabandar Leisure Rides & Chalets',
-  ACCOUNT_NUMBER: '0000 0000 0000',
-  HALAL_CLAIM: true,
-  MAPS_QUERY: 'Kampung Sabandar, 89200 Tuaran, Sabah',
-  STORAGE_VOUCHER: 'sabandar_saved_voucher',
-  STORAGE_PHONE: 'sabandar_guest_phone',
-  STORAGE_LANGUAGE: 'sabandar_language'
-};
+/* ============ CONFIG ============ */
+const WHATSAPP_NUMBER = '601125208944';          // international format, digits only
+const WHATSAPP_DISPLAY = '+60 11-2520 8944';
+const DEPOSIT = 100;                             // refundable, paid on arrival (NOT in online payment)
+const BOOKING_MODE = 'INSTANT_100';              // 'INSTANT_100' or 'HOLD_2HR'
+const ACCOUNT_NAME = 'Puncak Bannag Valley View';
+const ACCOUNT_NUMBER = '0000 0000 0000';         // PLACEHOLDER — demo only
+const HALAL_CLAIM = true;
+const MAPS_QUERY = 'Kampung Bannag, Jalan Tambunan-Penampang, 89650 Tambunan, Sabah';
+const HOLD_MS = 2 * 60 * 60 * 1000;
+/* ================================= */
 
-/* =========================================================
-   TRANSLATIONS
-========================================================= */
-const T = {
+const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(MAPS_QUERY);
+const WAZE_URL = 'https://waze.com/ul?q=' + encodeURIComponent(MAPS_QUERY) + '&navigate=yes';
+const IMG_A = 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1000&q=85';
+const IMG_B = 'https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1000&q=85';
+const IMG_C = 'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000&q=85';
+
+const UNITS = [
+  {id:'c1',grp:'couple',cap:'2',max:2,price:190,img:IMG_A,style:'object-position:50% 50%'},
+  {id:'c2',grp:'fam',cap:'4',max:4,price:310,img:IMG_B,style:'object-position:50% 50%'},
+  {id:'c3',grp:'fam',cap:'6',max:6,price:450,img:IMG_C,style:'object-position:20% 50%'},
+  {id:'c4',grp:'fam',cap:'8–10',max:10,price:620,img:IMG_C,style:'object-position:85% 30%;transform:scale(1.4);transform-origin:85% 30%'}
+];
+const ADDONS = [
+  {id:'a1',price:85,perNight:false,max:10},
+  {id:'a2',price:35,perNight:false,max:10},
+  {id:'a3',price:25,perNight:true,max:2}
+];
+
+/* ============ TRANSLATIONS ============ */
+const I = {
 en:{
- sample:'SAMPLE DESIGN · UNOFFICIAL DEMO',
- bookNow:'Book Now',heroBadge:'SABANDAR BEACH · 35 MINS FROM KK',
- heroEyebrow:'YOUR COASTAL RANCH ESCAPE',
- heroTitle:'Where the<br>Coast Meets<br>Adventure.',
- heroDesc:"Slow down by the sea, enjoy horseback rides and explore Sabah's coastal charm. Your next memorable escape starts here.",
- checkin:'CHECK-IN',checkout:'CHECK-OUT',adults:'ADULTS',children:'CHILDREN',
- checkChalets:'Check Chalets →',heroFootnote:'Beautiful coastal stays · Family adventures · Tuaran, Sabah',
- introEyebrow:'A LITTLE CLOSER TO NATURE',introTitle:'Discover the Sabandar Way of Life.',
- introText:'A coastal hideaway where open skies, refreshing sea breezes and countryside adventures come together. Whether you are planning a romantic getaway or a gathering with family and friends, find your perfect space at Sabandar.',
- statDistance:'From Kota Kinabalu',statStays:'Stay options',statGuests:'Max villa guests',
- facilityEyebrow:'MORE THAN JUST A STAY',facilityTitle:'Little Things, Big Adventures.',
- facilityDesc:'Make every moment count with experiences and comforts for everyone.',
- facility1:'Private Sabandar Beach Access',facility1d:'Enjoy coastal sunsets and sea views, weather permitting.',
- facility2:'Horseback Riding & Cowboy Town',facility2d:'Discover a countryside-style riding experience.',
- facility3:'ATV Beach & Mangrove Trails',facility3d:'Explore coastal landscapes with guided rides.',
- facility4:'Halal Café & BBQ Patio',facility4d:'Enjoy a relaxed meal and outdoor BBQ atmosphere.',
- facility5:'Free Gated Parking',facility5d:'Convenient parking within the property grounds.',
- facility6:'Air-Conditioned En-Suite Chalets',facility6d:'Comfortable private accommodation with hot showers.',
- stayEyebrow:'FIND YOUR PERFECT STAY',stayTitle:'A Place for Every Kind of Escape.',
- stayDesc:'Choose your coastal hideaway and let the good times begin.',
- filterAll:'All Chalets',filterCouple:'Couple Chalets (2 Pax)',filterFamily:'Family Chalets & Villas (4–10 Pax)',
- pax:'Pax',perNight:'/ night',bookStay:'Book This Stay →',directSaver:'DIRECT SAVER',
- rulesEyebrow:'GOOD TO KNOW BEFORE YOU GO',rulesTitle:'A Few Things to Keep in Mind.',
- rule1:'Check-In: 2:00 PM',rule2:'Check-Out: 12:00 PM',
- rule3:'RM 100 refundable security deposit, paid on arrival.',
- rule4:'Muslim-friendly grounds, no pork or alcohol.',
- rule5:'Paved road access from Kota Kinabalu via Jalan Sulaman (about 35 minutes).',
- rule6:'Horse and ATV rides are subject to safety briefing, rider age/weight limits and weather, and are confirmed on WhatsApp.',
- locationEyebrow:'FIND YOUR WAY HERE',locationTitle:'Meet Us in Sabandar.',
- address:'Kampung Sabandar, 89200 Tuaran, Sabah, Malaysia',
- distanceText:'Approximately 35 minutes from Kota Kinabalu City.',
- googleMaps:'Open in Google Maps ↗',waze:'Open in Waze ↗',
- contactLabel:'Have questions or want to check availability?',
- footerCredit:'Interactive Web Demo crafted by @_HSTUDIO24 · Unofficial sample design',
- bookingEyebrow:'YOUR COASTAL ESCAPE',bookingTitle:'Plan Your Stay',
- selectChalet:'1. Choose Your Chalet',selectRate:'2. Select Your Rate',
- travelDates:'3. Your Travel Dates',guestDetails:'4. Guests & Contact Details',
- fullName:'Guest Full Name *',whatsappNumber:'WhatsApp Number *',
- namePlaceholder:'Enter your full name',arrivalTime:'Estimated Arrival Time',
- arrivalDefault:'2:00 PM onwards',otherTime:'Other / To confirm',
- notes:'Special Requests / Notes',notesPlaceholder:'Anything we should know?',
- addOnsTitle:'5. Enhance Your Stay',rideNotice:'Subject to age/weight limits, safety briefing and weather. We confirm the slot on WhatsApp.',
- directName:'Direct Saver',directDesc:'100% full payment · Best price · One free date reschedule if notified 7 days before check-in.',
- flexName:'Instant Priority / Flexible',flexDesc:'+15% · Priority confirmation · Free date change or cancellation up to 48 hours before check-in.',
- nights:'nights',night:'night',maxCapacity:'Maximum capacity:',
- paymentTitle:'6. Payment Details',duitnow:'DUITNOW / BANK TRANSFER',
- paymentInstructions:'Make Your Payment',accountName:'ACCOUNT NAME',accountNumber:'ACCOUNT NUMBER',
- copyAccount:'Copy Account Number',qrNote:'Illustrative QR placeholder. No real payment can be made.',
- fullPaymentNotice:'100% full stay payment required to lock dates (no partial deposits).',
- demoPayment:'Demo only — placeholder payment details.',
- uploadTitle:'7. Payment Slip Screenshot',uploadDesc:'Upload your payment receipt',
- uploadSub:'Select an image of your payment confirmation.',removeSlip:'Remove Screenshot',
- whatsappAttach:"WhatsApp can't attach images automatically. After tapping Send, please attach your payment slip screenshot in the chat.",
- onlinePayment:'Amount to pay online',continuePayment:'Continue to Payment →',
- backEdit:'← Back to Edit Booking',depositFooter:'RM 100 refundable security deposit is payable on arrival, separately.',
- voucherReady:'Your Booking Voucher',savePNG:'Save Voucher (PNG)',shareVoucher:'Share Voucher',
- sendWhatsApp:'Send Booking to WhatsApp',copySummary:'Copy Booking Summary',
- downloadHint:'Open in Chrome/Safari for downloads. In Instagram/TikTok browsers, use Copy Booking Summary.',
- close:'Close',
- errCheckin:'Please select a valid check-in date.',
- errCheckout:'Check-out must be at least one night later.',
- errName:'Please enter your full name.',errPhone:'Enter a valid Malaysian mobile number.',
- errCapacity:'Guest count exceeds this chalet capacity.',
- errAdults:'At least one adult is required.',errSlip:'Please upload your payment slip screenshot.',
- errDate:'Please select valid travel dates.',
- toastCopied:'Copied successfully!',toastSaved:'Voucher saved to your device!',
- toastShare:'Summary copied. You can share it now.',
- toastImage:'Please take a screenshot of your voucher.',
- toastError:'Something went wrong. Please try again.',
- toastExpired:'Your 2-hour hold has expired. Please review your dates.',
- voucherTitle:'BOOKING CONFIRMATION',voucherSub:'Your Sabandar coastal escape',
- voucherUnit:'CHALET',voucherTier:'RATE PLAN',voucherDates:'STAY DATES',
- voucherGuests:'GUESTS',voucherName:'GUEST NAME',voucherPhone:'WHATSAPP',
- voucherAddons:'ADD-ONS',voucherBreakdown:'PRICE BREAKDOWN',
- voucherChalet:'Chalet total',voucherExtra:'Add-ons total',
- voucherOnline:'Amount paid / payable online',voucherDeposit:'Refundable security deposit (payable on arrival)',
- voucherTimes:'Check-in 2:00 PM · Check-out 12:00 PM',
- voucherThanks:'Thank you for choosing Sabandar Leisure Rides & Chalets.',
- voucherDisclaimer:'Sample demo voucher. This is not an official booking confirmation or proof of payment.',
- noAddon:'None selected',free:'Free',perPax:'per pax',perSet:'per set',
- perMattress:'per mattress / night',ridersNote:'Per pax means riders, not total guests.',
- horse:'Sunset Beach Horseback Riding Session (20 mins)',
- atv:'Coastal & Mangrove ATV Guided Ride',
- bbq:'Beachfront Seafood & Chicken BBQ Dinner Set',
- mattress:'Extra Floor Mattress & Fresh Linen Set',
- expiry:'Your temporary date hold expires in:',expired:'Your 2-hour hold has expired. Return to Step 1 to start again.',
- holdInfo:'Dates are temporarily held for 2 hours. Payment slip is optional until the hold expires.',
- waAvailability:'Want to check chalet or horse/ATV slot availability first? Chat with us on WhatsApp',
- continue:'Continue to Payment →',voucherSaved:'Saved Voucher',
- copiedSummary:'Booking summary copied. Open in Chrome/Safari for downloads.',
- paymentRequired:'Please upload a payment slip before generating your voucher.',
- voucherID:'VOUCHER ID'
+banner:"Sample design · Unofficial demo",skip:"Skip to content",langLabel:"Language",docTitle:"Puncak Bannag Valley View — Sample Booking Demo",
+badge:"Crocker Range · Tambunan Highlands",heroH:"Wake above the clouds in the Crocker Range",
+heroP:"Cool mist, quiet valleys and timber chalets in the Tambunan highlands — about 75 minutes' scenic drive from Kota Kinabalu.",
+heroAlt:"Misty Crocker Range valley at sunrise",altSuffix:"stay photo, Crocker Range highlands",
+searchTitle:"Quick Stay Search",sCheckin:"Check-In Date",sCheckout:"Check-Out Date",adults:"Adults",children:"Children",searchBtn:"Check Valley Stays",
+n1:"1 night",nN:"{n} nights",pax:"{n} pax",paxMax:"{n} pax (max {m})",
+facTitle:"Valley Facilities",facSub:"Everything you need for a calm highland escape.",
+f1t:"Panoramic Valley Sunrise Deck",f1d:"Watch the sun lift over the valley (weather permitting).",
+f2t:"Cool Highland Climate",f2d:"Fresh, misty air — a welcome break from the lowland heat.",
+f3t:"Private BBQ & Steamboat Verandah",f3d:"Gather around the grill or a hot pot on misty evenings.",
+f4t:"Hot Water in All Bathrooms",f4d:"Warm showers after a cool mountain day.",
+f5t:"Free Gated Parking",f5d:"Secure, free parking on the grounds.",
+f6t:"Near Mahua Waterfall & Rafflesia Reserve",f6d:"Nature stops close to your doorstep.",
+staysTitle:"Choose Your Valley Stay",staysSub:"All prices shown are the Direct Saver rate per night.",
+tabsLabel:"Filter stays",tabAll:"All Stays",tabCouple:"Couple Chalets (2 Pax)",tabFam:"A-Frame & Family Villas (4–10 Pax)",
+perNight:"/ night",fromSaver:"Direct Saver rate",book:"Book This Stay",fitOk:"Fits {n} guests",fitNo:"Max {m} guests — too small for {n}",
+searchSummary:"Your search: {a} → {b} · {n} · {g} guests",
+c1n:"Valley Mist Couple Chalet",c1b:"1 Queen Bed",c1f:"Private sunrise valley balcony, hot shower, coffee/tea corner",
+c2n:"Crocker Range A-Frame Cabin",c2b:"1 Queen + 2 Loft Singles",c2f:"Panoramic glass gable facing the misty hills, private hot shower",
+c3n:"Bannag 2-Bedroom Highland Suite",c3b:"2 King Beds + 2 Singles",c3f:"Private BBQ verandah, living hall, kitchenette",
+c4n:"Grand Tambunan Valley Villa",c4b:"3 King Beds + 2 Singles",c4f:"Expansive cloud-view deck, full kitchen & BBQ pit, ideal for family retreats",
+hrTitle:"House Rules",tIn:"3:00 PM",tOut:"11:00 AM",
+hr1:"Check-In {a} · Check-Out {b}",hr2:"{d} refundable security deposit (paid on arrival)",hr3:"Muslim-friendly grounds — no pork or alcohol",
+hr4:"Paved highway access via Penampang–Tambunan (about 75 mins from KK)",hr5:"Nights can be cool and misty — bring a jacket.",
+locTitle:"Find Us",locP:"Open your favourite navigation app below to get directions.",openMaps:"Open in Google Maps",openWaze:"Open in Waze",
+footCredit:"Interactive Web Demo crafted by @_HSTUDIO24",footDisc:"Sample design · not affiliated with the business.",
+dTitle:"Book Your Stay",close:"Close",stepI1:"Details",stepI2:"Payment",pill:"Saved Voucher {id} · View",
+lblUnit:"Stay",lblTier:"Rate tier",lblAddons:"Add-ons (optional)",lblGuests:"Guests",dec:"Decrease",inc:"Increase",maxGuests:"Maximum {m} guests for this stay",
+t_saver:"Direct Saver",td_saver:"100% full payment · best price · 1 free date reschedule if notified 7 days before check-in.",
+t_flex:"Instant Priority / Flexible (+15%)",td_flex:"Priority confirmation · free date change or cancellation up to 48 hours before check-in.",
+a1n:"Highland Chicken & Seafood Steamboat Set",a1d:"{p} per set · each set serves 4 pax",
+a2n:"BBQ Grill Pit, Charcoal & Firestarter Bundle",a2d:"{p} per bundle",
+a3n:"Extra Floor Mattress & Thick Winter Comforter",a3d:"{p} per mattress per night · max 2 per unit",
+lblName:"Guest Full Name",lblPhone:"WhatsApp Number",lblArr:"Estimated Arrival Time (optional)",lblNotes:"Notes (optional)",phName:"Your full name",phNotes:"Special requests, celebrations, dietary needs…",
+sumTitle:"Price Summary",sumStay:"Stay total",sumAddons:"Add-ons total",sumPay:"Amount to pay online",sumDeposit:"Payable on arrival (refundable)",sumDepNote:"Security deposit — not included in the online payment.",
+continue:"Continue to Payment",back:"Back",gen:"Generate Official Booking Voucher",
+eName:"Please enter your full name.",ePhone:"Please enter a valid Malaysian mobile number (e.g. 012-345 6789).",eIn:"Check-in cannot be in the past.",eOut:"Check-out must be at least 1 night after check-in.",eDate:"Please choose valid dates.",
+eAdult:"At least 1 adult is required.",eCap:"Total guests cannot exceed {m} for this stay.",eCapAll:"Our largest villa sleeps a maximum of 10 guests.",eFix:"Please fix the highlighted fields.",
+eSlip:"Please upload your payment slip screenshot to continue.",eFile:"Please choose an image file (max 8 MB).",
+payTitle:"Pay via DuitNow QR / Bank Transfer",payAmount:"Amount to transfer",payAcc:"Account Name",payNo:"Account Number",copy:"Copy",copied:"Copied to clipboard",copyFail:"Copy failed — please copy manually.",
+payDemo:"Demo only — placeholder payment details",payNotice:"100% full stay payment required to lock dates (no partial deposits).",
+slipTitle:"Payment Slip Screenshot",slipOpt:"(optional until the hold ends)",slipPick:"Tap to upload slip image",slipRemove:"Remove",slipAlt:"Payment slip preview",
+hold:"Dates held for",holdExp:"Your 2-hour hold has expired. Please review your details and start again.",
+chatQ:"Want to check valley chalet availability before transferring?",chatLink:"Chat with us on WhatsApp",
+waAvail:"Hi, I'd like to check availability for {u} from {a} to {b} for {g} guests.",
+waNote:"WhatsApp can't attach images automatically. After tapping Send, please attach your payment slip screenshot in the chat.",
+vTitle:"Booking Voucher",vId:"Voucher ID",vCheckin:"Check-In",vCheckout:"Check-Out",vNights:"Nights",vAddons:"Add-ons",vNone:"None",vArrival:"Arrival Time",vNotes:"Notes",
+vSlip:"Payment slip",vSlipYes:"Uploaded — please attach it in the WhatsApp chat",vSlipNo:"Not provided yet",vDep:"{d} refundable security deposit is payable on arrival.",
+guestsFmt:"{a} adults · {c} children",
+btnSave:"Save Voucher (PNG)",btnShare:"Share Voucher",btnWA:"Send Booking to WhatsApp",btnCopy:"Copy Booking Summary",hintBrowser:"Downloads not working? Open in Chrome/Safari for downloads.",
+tSaved:"Voucher image saved",tShot:"Please take a screenshot",tCopiedSum:"Booking summary copied",tCreated:"Voucher created",tClamp:"Guests adjusted to fit this stay's capacity."
 },
 ms:{
- sample:'REKAAN CONTOH · DEMO TIDAK RASMI',
- bookNow:'Tempah Sekarang',heroBadge:'PANTAI SABANDAR · 35 MINIT DARI KK',
- heroEyebrow:'PERCUTIAN PESISIR PANTAI ANDA',
- heroTitle:'Di Mana<br>Pantai Bertemu<br>Pengembaraan.',
- heroDesc:'Berehat di tepi laut, nikmati aktiviti menunggang kuda dan terokai keindahan pesisir Sabah. Percutian istimewa anda bermula di sini.',
- checkin:'DAFTAR MASUK',checkout:'DAFTAR KELUAR',adults:'DEWASA',children:'KANAK-KANAK',
- checkChalets:'Lihat Chalet →',heroFootnote:'Penginapan pesisir pantai · Pengembaraan keluarga · Tuaran, Sabah',
- introEyebrow:'LEBIH DEKAT DENGAN ALAM',introTitle:'Nikmati Gaya Hidup Sabandar.',
- introText:'Tempat percutian pesisir pantai dengan udara laut yang menyegarkan dan aktiviti luar yang menyeronokkan. Sama ada percutian romantik atau perjumpaan keluarga, temui penginapan pilihan anda di Sabandar.',
- statDistance:'Dari Kota Kinabalu',statStays:'Pilihan penginapan',statGuests:'Tetamu maksimum vila',
- facilityEyebrow:'LEBIH DARIPADA PENGINAPAN',facilityTitle:'Detik Kecil, Pengembaraan Besar.',
- facilityDesc:'Nikmati pengalaman dan kemudahan untuk semua.',
- facility1:'Akses Persendirian Pantai Sabandar',facility1d:'Nikmati pemandangan matahari terbenam, tertakluk kepada cuaca.',
- facility2:'Menunggang Kuda & Cowboy Town',facility2d:'Nikmati pengalaman menunggang kuda ala desa.',
- facility3:'Laluan ATV Pantai & Bakau',facility3d:'Terokai pemandangan pesisir dengan tunggangan berpandu.',
- facility4:'Kafe Halal & Patio BBQ',facility4d:'Nikmati hidangan santai dan suasana BBQ terbuka.',
- facility5:'Tempat Letak Kereta Berpagar Percuma',facility5d:'Kemudahan parkir dalam kawasan premis.',
- facility6:'Chalet Berhawa Dingin dan Bilik Air Sendiri',facility6d:'Penginapan selesa dengan pancuran air panas.',
- stayEyebrow:'CARI PENGINAPAN ANDA',stayTitle:'Penginapan untuk Setiap Percutian.',
- stayDesc:'Pilih penginapan pesisir pantai pilihan anda.',
- filterAll:'Semua Chalet',filterCouple:'Chalet Pasangan (2 Orang)',filterFamily:'Chalet & Vila Keluarga (4–10 Orang)',
- pax:'Orang',perNight:'/ malam',bookStay:'Tempah Penginapan →',directSaver:'HARGA TERUS',
- rulesEyebrow:'PERKARA YANG PERLU DIKETAHUI',rulesTitle:'Panduan Sebelum Ketibaan.',
- rule1:'Daftar masuk: 2:00 PM',rule2:'Daftar keluar: 12:00 PM',
- rule3:'Deposit keselamatan RM 100 yang boleh dipulangkan, dibayar semasa ketibaan.',
- rule4:'Kawasan mesra Muslim, tiada daging babi atau alkohol.',
- rule5:'Akses jalan berturap dari Kota Kinabalu melalui Jalan Sulaman (kira-kira 35 minit).',
- rule6:'Aktiviti kuda dan ATV tertakluk kepada taklimat keselamatan, had umur/berat penunggang dan keadaan cuaca. Pengesahan melalui WhatsApp.',
- locationEyebrow:'CARI LOKASI KAMI',locationTitle:'Jumpa Anda di Sabandar.',
- address:'Kampung Sabandar, 89200 Tuaran, Sabah, Malaysia',
- distanceText:'Kira-kira 35 minit dari Bandaraya Kota Kinabalu.',
- googleMaps:'Buka Google Maps ↗',waze:'Buka Waze ↗',
- contactLabel:'Ada pertanyaan atau ingin menyemak ketersediaan?',
- footerCredit:'Demo Web Interaktif oleh @_HSTUDIO24 · Reka bentuk contoh tidak rasmi',
- bookingEyebrow:'PERCUTIAN PESISIR ANDA',bookingTitle:'Rancang Penginapan',
- selectChalet:'1. Pilih Chalet',selectRate:'2. Pilih Kadar',
- travelDates:'3. Tarikh Penginapan',guestDetails:'4. Tetamu & Maklumat Hubungan',
- fullName:'Nama Penuh Tetamu *',whatsappNumber:'Nombor WhatsApp *',
- namePlaceholder:'Masukkan nama penuh',arrivalTime:'Anggaran Masa Ketibaan',
- arrivalDefault:'2:00 PM dan seterusnya',otherTime:'Lain-lain / Belum pasti',
- notes:'Permintaan Khas / Nota',notesPlaceholder:'Ada perkara yang perlu kami tahu?',
- addOnsTitle:'5. Tambahan Penginapan',rideNotice:'Tertakluk kepada had umur/berat, taklimat keselamatan dan cuaca. Slot disahkan melalui WhatsApp.',
- directName:'Harga Terus',directDesc:'Bayaran penuh 100% · Harga terbaik · Satu pertukaran tarikh percuma jika dimaklumkan 7 hari sebelum daftar masuk.',
- flexName:'Keutamaan Segera / Fleksibel',flexDesc:'+15% · Pengesahan keutamaan · Pertukaran tarikh atau pembatalan percuma sehingga 48 jam sebelum daftar masuk.',
- nights:'malam',night:'malam',maxCapacity:'Kapasiti maksimum:',
- paymentTitle:'6. Maklumat Pembayaran',duitnow:'DUITNOW / PEMINDAHAN BANK',
- paymentInstructions:'Buat Pembayaran',accountName:'NAMA AKAUN',accountNumber:'NOMBOR AKAUN',
- copyAccount:'Salin Nombor Akaun',qrNote:'Kod QR contoh sahaja. Tiada pembayaran sebenar boleh dibuat.',
- fullPaymentNotice:'Bayaran penuh 100% diperlukan untuk mengesahkan tarikh (tiada deposit separa).',
- demoPayment:'Demo sahaja — maklumat pembayaran contoh.',
- uploadTitle:'7. Muat Naik Bukti Pembayaran',uploadDesc:'Muat naik resit pembayaran',
- uploadSub:'Pilih imej pengesahan pembayaran anda.',removeSlip:'Buang Gambar',
- whatsappAttach:'WhatsApp tidak boleh melampirkan imej secara automatik. Selepas menekan Hantar, sila lampirkan tangkap layar pembayaran dalam sembang.',
- onlinePayment:'Jumlah bayaran dalam talian',continuePayment:'Teruskan ke Pembayaran →',
- backEdit:'← Kembali untuk Edit Tempahan',depositFooter:'Deposit keselamatan RM 100 boleh dipulangkan dan dibayar secara berasingan semasa ketibaan.',
- voucherReady:'Baucar Tempahan Anda',savePNG:'Simpan Baucar (PNG)',shareVoucher:'Kongsi Baucar',
- sendWhatsApp:'Hantar Tempahan ke WhatsApp',copySummary:'Salin Ringkasan Tempahan',
- downloadHint:'Gunakan Chrome/Safari untuk muat turun. Dalam Instagram/TikTok, gunakan Salin Ringkasan Tempahan.',
- close:'Tutup',
- errCheckin:'Sila pilih tarikh daftar masuk yang sah.',
- errCheckout:'Tarikh daftar keluar mestilah sekurang-kurangnya satu malam kemudian.',
- errName:'Sila masukkan nama penuh.',errPhone:'Masukkan nombor telefon mudah alih Malaysia yang sah.',
- errCapacity:'Jumlah tetamu melebihi kapasiti chalet ini.',
- errAdults:'Sekurang-kurangnya seorang dewasa diperlukan.',errSlip:'Sila muat naik tangkap layar pembayaran.',
- errDate:'Sila pilih tarikh penginapan yang sah.',
- toastCopied:'Berjaya disalin!',toastSaved:'Baucar disimpan dalam peranti anda!',
- toastShare:'Ringkasan disalin. Anda boleh berkongsi sekarang.',
- toastImage:'Sila ambil tangkap layar baucar anda.',
- toastError:'Ralat berlaku. Sila cuba lagi.',
- toastExpired:'Pegangan 2 jam telah tamat. Sila semak semula tarikh.',
- voucherTitle:'PENGESAHAN TEMPAHAN',voucherSub:'Percutian pesisir Sabandar anda',
- voucherUnit:'CHALET',voucherTier:'PAKEJ KADAR',voucherDates:'TARIKH PENGINAPAN',
- voucherGuests:'TETAMU',voucherName:'NAMA TETAMU',voucherPhone:'WHATSAPP',
- voucherAddons:'TAMBAHAN',voucherBreakdown:'PECAHAN HARGA',
- voucherChalet:'Jumlah chalet',voucherExtra:'Jumlah tambahan',
- voucherOnline:'Jumlah bayaran dalam talian',voucherDeposit:'Deposit keselamatan boleh dipulangkan (dibayar semasa ketibaan)',
- voucherTimes:'Daftar masuk 2:00 PM · Daftar keluar 12:00 PM',
- voucherThanks:'Terima kasih kerana memilih Sabandar Leisure Rides & Chalets.',
- voucherDisclaimer:'Baucar demo contoh. Ini bukan pengesahan tempahan rasmi atau bukti pembayaran.',
- noAddon:'Tiada pilihan',free:'Percuma',perPax:'seorang',perSet:'set',
- perMattress:'tilam / malam',ridersNote:'Harga seorang merujuk kepada penunggang, bukan jumlah tetamu.',
- horse:'Sesi Menunggang Kuda Pantai Matahari Terbenam (20 minit)',
- atv:'Tunggangan ATV Pantai & Bakau Berpandu',
- bbq:'Set Makan Malam BBQ Makanan Laut & Ayam Tepi Pantai',
- mattress:'Tilam Lantai Tambahan & Set Linen Bersih',
- expiry:'Pegangan tarikh sementara tamat dalam:',expired:'Pegangan 2 jam telah tamat. Kembali ke Langkah 1 untuk bermula semula.',
- holdInfo:'Tarikh dipegang sementara selama 2 jam. Bukti pembayaran tidak wajib sehingga tempoh tamat.',
- waAvailability:'Ingin semak ketersediaan chalet atau slot kuda/ATV dahulu? Hubungi kami di WhatsApp',
- continue:'Teruskan ke Pembayaran →',voucherSaved:'Baucar Disimpan',
- copiedSummary:'Ringkasan tempahan disalin. Gunakan Chrome/Safari untuk muat turun.',
- paymentRequired:'Sila muat naik bukti pembayaran sebelum menjana baucar.',
- voucherID:'ID BAUCAR'
+banner:"Reka bentuk contoh · Demo tidak rasmi",skip:"Langkau ke kandungan",langLabel:"Bahasa",docTitle:"Puncak Bannag Valley View — Demo Tempahan Contoh",
+badge:"Banjaran Crocker · Tanah Tinggi Tambunan",heroH:"Bangun di atas awan di Banjaran Crocker",
+heroP:"Kabus sejuk, lembah tenang dan chalet kayu di tanah tinggi Tambunan — kira-kira 75 minit pemanduan indah dari Kota Kinabalu.",
+heroAlt:"Lembah Banjaran Crocker berkabus ketika matahari terbit",altSuffix:"foto penginapan, tanah tinggi Banjaran Crocker",
+searchTitle:"Carian Penginapan Pantas",sCheckin:"Tarikh Daftar Masuk",sCheckout:"Tarikh Daftar Keluar",adults:"Dewasa",children:"Kanak-kanak",searchBtn:"Semak Penginapan Lembah",
+n1:"1 malam",nN:"{n} malam",pax:"{n} orang",paxMax:"{n} orang (maks {m})",
+facTitle:"Kemudahan Lembah",facSub:"Segala keperluan untuk percutian tanah tinggi yang tenang.",
+f1t:"Dek Matahari Terbit Panorama Lembah",f1d:"Saksikan matahari terbit di atas lembah (bergantung pada cuaca).",
+f2t:"Iklim Tanah Tinggi yang Sejuk",f2d:"Udara segar berkabus — rehat daripada kepanasan tanah rendah.",
+f3t:"Veranda BBQ & Stimbot Persendirian",f3d:"Berkumpul di sekitar pemanggang atau periuk panas pada malam berkabus.",
+f4t:"Air Panas di Semua Bilik Mandi",f4d:"Mandi air suam selepas hari yang sejuk di gunung.",
+f5t:"Tempat Letak Kereta Berpagar Percuma",f5d:"Tempat letak kereta percuma yang selamat di dalam kawasan.",
+f6t:"Berhampiran Air Terjun Mahua & Rizab Rafflesia",f6d:"Destinasi alam semula jadi yang dekat dengan penginapan.",
+staysTitle:"Pilih Penginapan Lembah Anda",staysSub:"Semua harga yang dipaparkan ialah kadar Direct Saver semalam.",
+tabsLabel:"Tapis penginapan",tabAll:"Semua Penginapan",tabCouple:"Chalet Pasangan (2 Orang)",tabFam:"A-Frame & Vila Keluarga (4–10 Orang)",
+perNight:"/ malam",fromSaver:"Kadar Direct Saver",book:"Tempah Penginapan Ini",fitOk:"Muat {n} tetamu",fitNo:"Maks {m} tetamu — terlalu kecil untuk {n}",
+searchSummary:"Carian anda: {a} → {b} · {n} · {g} tetamu",
+c1n:"Chalet Pasangan Kabus Lembah",c1b:"1 Katil Queen",c1f:"Balkoni lembah matahari terbit persendirian, pancuran air panas, sudut kopi/teh",
+c2n:"Kabin A-Frame Banjaran Crocker",c2b:"1 Queen + 2 Katil Bujang Loteng",c2f:"Gable kaca panorama menghadap bukit berkabus, pancuran air panas persendirian",
+c3n:"Suite Tanah Tinggi 2 Bilik Tidur Bannag",c3b:"2 Katil King + 2 Katil Bujang",c3f:"Veranda BBQ persendirian, ruang tamu, dapur kecil",
+c4n:"Vila Lembah Tambunan Grand",c4b:"3 Katil King + 2 Katil Bujang",c4f:"Dek luas pemandangan awan, dapur penuh & lubang BBQ, sesuai untuk percutian keluarga",
+hrTitle:"Peraturan Rumah",tIn:"3:00 petang",tOut:"11:00 pagi",
+hr1:"Daftar Masuk {a} · Daftar Keluar {b}",hr2:"Deposit keselamatan {d} boleh dikembalikan (dibayar semasa ketibaan)",hr3:"Kawasan mesra Muslim — tiada babi atau alkohol",
+hr4:"Akses lebuh raya berturap melalui Penampang–Tambunan (kira-kira 75 minit dari KK)",hr5:"Malam boleh sejuk dan berkabus — bawa jaket.",
+locTitle:"Cari Kami",locP:"Buka aplikasi navigasi kegemaran anda di bawah untuk mendapatkan arah.",openMaps:"Buka dalam Google Maps",openWaze:"Buka dalam Waze",
+footCredit:"Demo Web Interaktif dihasilkan oleh @_HSTUDIO24",footDisc:"Reka bentuk contoh · tiada kaitan rasmi dengan perniagaan.",
+dTitle:"Tempah Penginapan Anda",close:"Tutup",stepI1:"Butiran",stepI2:"Bayaran",pill:"Baucar Disimpan {id} · Lihat",
+lblUnit:"Penginapan",lblTier:"Peringkat kadar",lblAddons:"Tambahan (pilihan)",lblGuests:"Tetamu",dec:"Kurangkan",inc:"Tambah",maxGuests:"Maksimum {m} tetamu untuk penginapan ini",
+t_saver:"Direct Saver (Jimat)",td_saver:"Bayaran penuh 100% · harga terbaik · 1 kali tukar tarikh percuma jika dimaklumkan 7 hari sebelum daftar masuk.",
+t_flex:"Instant Priority / Fleksibel (+15%)",td_flex:"Pengesahan keutamaan · tukar tarikh atau pembatalan percuma sehingga 48 jam sebelum daftar masuk.",
+a1n:"Set Stimbot Ayam & Makanan Laut Tanah Tinggi",a1d:"{p} setiap set · setiap set untuk 4 orang",
+a2n:"Bundle Pemanggang BBQ, Arang & Pemula Api",a2d:"{p} setiap bundle",
+a3n:"Tilam Lantai Tambahan & Comforter Musim Sejuk Tebal",a3d:"{p} setiap tilam semalam · maks 2 setiap unit",
+lblName:"Nama Penuh Tetamu",lblPhone:"Nombor WhatsApp",lblArr:"Anggaran Waktu Ketibaan (pilihan)",lblNotes:"Catatan (pilihan)",phName:"Nama penuh anda",phNotes:"Permintaan khas, sambutan, keperluan diet…",
+sumTitle:"Ringkasan Harga",sumStay:"Jumlah penginapan",sumAddons:"Jumlah tambahan",sumPay:"Jumlah bayaran dalam talian",sumDeposit:"Dibayar semasa ketibaan (boleh dikembalikan)",sumDepNote:"Deposit keselamatan — tidak termasuk dalam bayaran dalam talian.",
+continue:"Teruskan ke Pembayaran",back:"Kembali",gen:"Jana Baucar Tempahan Rasmi",
+eName:"Sila masukkan nama penuh anda.",ePhone:"Sila masukkan nombor telefon bimbit Malaysia yang sah (cth. 012-345 6789).",eIn:"Tarikh daftar masuk tidak boleh pada masa lalu.",eOut:"Daftar keluar mestilah sekurang-kurangnya 1 malam selepas daftar masuk.",eDate:"Sila pilih tarikh yang sah.",
+eAdult:"Sekurang-kurangnya 1 orang dewasa diperlukan.",eCap:"Jumlah tetamu tidak boleh melebihi {m} untuk penginapan ini.",eCapAll:"Vila terbesar kami memuatkan maksimum 10 tetamu.",eFix:"Sila betulkan ruangan yang ditandakan.",
+eSlip:"Sila muat naik tangkapan skrin slip pembayaran untuk meneruskan.",eFile:"Sila pilih fail imej (maks 8 MB).",
+payTitle:"Bayar melalui DuitNow QR / Pindahan Bank",payAmount:"Jumlah untuk dipindahkan",payAcc:"Nama Akaun",payNo:"Nombor Akaun",copy:"Salin",copied:"Disalin ke papan keratan",copyFail:"Salinan gagal — sila salin secara manual.",
+payDemo:"Demo sahaja — butiran pembayaran contoh",payNotice:"Bayaran penuh 100% diperlukan untuk mengunci tarikh (tiada deposit separa).",
+slipTitle:"Tangkapan Skrin Slip Pembayaran",slipOpt:"(pilihan sehingga tempoh tahanan tamat)",slipPick:"Ketik untuk muat naik imej slip",slipRemove:"Buang",slipAlt:"Pratonton slip pembayaran",
+hold:"Tarikh ditahan selama",holdExp:"Tempoh tahanan 2 jam anda telah tamat. Sila semak butiran anda dan mulakan semula.",
+chatQ:"Mahu semak ketersediaan chalet lembah sebelum membuat pemindahan?",chatLink:"Berbual dengan kami di WhatsApp",
+waAvail:"Hai, saya ingin menyemak ketersediaan {u} dari {a} hingga {b} untuk {g} tetamu.",
+waNote:"WhatsApp tidak boleh melampirkan imej secara automatik. Selepas menekan Hantar, sila lampirkan tangkapan skrin slip pembayaran anda dalam sembang.",
+vTitle:"Baucar Tempahan",vId:"ID Baucar",vCheckin:"Daftar Masuk",vCheckout:"Daftar Keluar",vNights:"Malam",vAddons:"Tambahan",vNone:"Tiada",vArrival:"Waktu Ketibaan",vNotes:"Catatan",
+vSlip:"Slip pembayaran",vSlipYes:"Dimuat naik — sila lampirkan dalam sembang WhatsApp",vSlipNo:"Belum diberikan",vDep:"Deposit keselamatan {d} boleh dikembalikan dibayar semasa ketibaan.",
+guestsFmt:"{a} dewasa · {c} kanak-kanak",
+btnSave:"Simpan Baucar (PNG)",btnShare:"Kongsi Baucar",btnWA:"Hantar Tempahan ke WhatsApp",btnCopy:"Salin Ringkasan Tempahan",hintBrowser:"Muat turun tidak berfungsi? Buka dalam Chrome/Safari untuk muat turun.",
+tSaved:"Imej baucar disimpan",tShot:"Sila ambil tangkapan skrin",tCopiedSum:"Ringkasan tempahan disalin",tCreated:"Baucar dicipta",tClamp:"Bilangan tetamu diselaraskan mengikut kapasiti penginapan."
 },
 zh:{
- sample:'示范设计 · 非官方演示',
- bookNow:'立即预订',heroBadge:'沙班达海滩 · 距离亚庇约35分钟',
- heroEyebrow:'您的海岸度假胜地',
- heroTitle:'海岸与<br>冒险<br>在此相遇。',
- heroDesc:'在海边放松身心，体验骑马活动，探索沙巴迷人的海岸风光。您的难忘假期从这里开始。',
- checkin:'入住日期',checkout:'退房日期',adults:'成人',children:'儿童',
- checkChalets:'查看木屋 →',heroFootnote:'海岸住宿 · 家庭探险 · 沙巴斗亚兰',
- introEyebrow:'亲近大自然',introTitle:'探索沙班达的悠闲生活。',
- introText:'这里是一个海滨度假胜地，拥有清新的海风、开阔的天空和丰富的户外活动。无论是浪漫假期，还是与家人朋友相聚，都能在这里找到理想的住宿。',
- statDistance:'距离亚庇',statStays:'住宿选择',statGuests:'别墅最多入住人数',
- facilityEyebrow:'不仅仅是住宿',facilityTitle:'美好时刻，精彩冒险。',
- facilityDesc:'为每位宾客带来舒适与精彩体验。',
- facility1:'沙班达私人海滩通道',facility1d:'欣赏海岸日落与海景，视天气情况而定。',
- facility2:'骑马体验与牛仔小镇',facility2d:'体验乡村风格的骑马活动。',
- facility3:'海滩与红树林 ATV 越野',facility3d:'在向导带领下探索海岸风景。',
- facility4:'清真咖啡馆与烧烤露台',facility4d:'享受轻松用餐与户外烧烤氛围。',
- facility5:'免费门禁停车场',facility5d:'提供方便的园区内停车设施。',
- facility6:'空调套房木屋',facility6d:'舒适的私人住宿，配有热水淋浴。',
- stayEyebrow:'寻找理想住宿',stayTitle:'适合每一种假期的空间。',
- stayDesc:'选择您的海岸度假住宿，开启美好时光。',
- filterAll:'所有木屋',filterCouple:'情侣木屋（2人）',filterFamily:'家庭木屋与别墅（4–10人）',
- pax:'人',perNight:'/ 每晚',bookStay:'预订此住宿 →',directSaver:'直接优惠价',
- rulesEyebrow:'入住前须知',rulesTitle:'请留意以下事项。',
- rule1:'入住时间：下午2:00',rule2:'退房时间：中午12:00',
- rule3:'RM 100可退还的安全押金，抵达时支付。',
- rule4:'穆斯林友好环境，不提供猪肉及酒精饮品。',
- rule5:'可经由 Jalan Sulaman 从亚庇沿铺装道路抵达，约35分钟。',
- rule6:'骑马及 ATV 活动须遵守安全说明、骑乘者年龄与体重限制，并视天气情况而定。时段通过 WhatsApp 确认。',
- locationEyebrow:'前往我们的地点',locationTitle:'沙班达见。',
- address:'Kampung Sabandar, 89200 Tuaran, Sabah, Malaysia',
- distanceText:'距离亚庇市中心约35分钟。',
- googleMaps:'打开 Google Maps ↗',waze:'打开 Waze ↗',
- contactLabel:'有问题或想查询空房情况？',
- footerCredit:'互动网页演示由 @_HSTUDIO24 制作 · 非官方示范设计',
- bookingEyebrow:'您的海岸假期',bookingTitle:'规划您的住宿',
- selectChalet:'1. 选择木屋',selectRate:'2. 选择房价方案',
- travelDates:'3. 入住日期',guestDetails:'4. 宾客与联系方式',
- fullName:'宾客姓名 *',whatsappNumber:'WhatsApp 电话号码 *',
- namePlaceholder:'输入您的全名',arrivalTime:'预计抵达时间',
- arrivalDefault:'下午2:00以后',otherTime:'其他 / 待确认',
- notes:'特别要求 / 备注',notesPlaceholder:'有什么需要告知我们的吗？',
- addOnsTitle:'5. 升级您的住宿',rideNotice:'须符合年龄与体重限制，参加安全说明，并视天气情况而定。活动时段通过 WhatsApp 确认。',
- directName:'直接优惠价',directDesc:'100%全额付款 · 最优惠价格 · 入住前7天通知可免费更改一次日期。',
- flexName:'优先确认 / 灵活方案',flexDesc:'+15% · 优先确认 · 入住前48小时可免费更改日期或取消。',
- nights:'晚',night:'晚',maxCapacity:'最多入住人数：',
- paymentTitle:'6. 付款信息',duitnow:'DUITNOW / 银行转账',
- paymentInstructions:'进行付款',accountName:'账户名称',accountNumber:'账户号码',
- copyAccount:'复制账户号码',qrNote:'示意二维码，仅供展示，无法进行真实付款。',
- fullPaymentNotice:'必须支付100%的住宿全款才能锁定日期（不接受部分订金）。',
- demoPayment:'仅供演示 — 占位付款信息。',
- uploadTitle:'7. 上传付款截图',uploadDesc:'上传您的付款收据',
- uploadSub:'请选择付款确认图片。',removeSlip:'移除截图',
- whatsappAttach:'WhatsApp 无法自动附加图片。点击发送后，请在聊天中手动附上付款截图。',
- onlinePayment:'在线应付款金额',continuePayment:'继续付款 →',
- backEdit:'← 返回修改预订',depositFooter:'RM 100可退还安全押金，抵达时另行支付。',
- voucherReady:'您的预订凭证',savePNG:'保存凭证 (PNG)',shareVoucher:'分享凭证',
- sendWhatsApp:'通过 WhatsApp 发送预订',copySummary:'复制预订摘要',
- downloadHint:'请使用 Chrome/Safari 下载。在 Instagram/TikTok 浏览器中，请使用复制预订摘要。',
- close:'关闭',
- errCheckin:'请选择有效的入住日期。',
- errCheckout:'退房日期必须至少晚于入住日期一晚。',
- errName:'请输入您的全名。',errPhone:'请输入有效的马来西亚手机号码。',
- errCapacity:'宾客人数超过此木屋的入住上限。',
- errAdults:'至少需要一位成人。',errSlip:'请上传付款截图。',
- errDate:'请选择有效的住宿日期。',
- toastCopied:'已成功复制！',toastSaved:'凭证已保存至您的设备！',
- toastShare:'摘要已复制，您现在可以分享。',
- toastImage:'请截取您的凭证画面。',
- toastError:'发生错误，请重试。',
- toastExpired:'两小时保留期限已结束，请重新检查日期。',
- voucherTitle:'预订确认',voucherSub:'您的沙班达海岸假期',
- voucherUnit:'木屋',voucherTier:'房价方案',voucherDates:'住宿日期',
- voucherGuests:'宾客人数',voucherName:'宾客姓名',voucherPhone:'WHATSAPP',
- voucherAddons:'附加项目',voucherBreakdown:'价格明细',
- voucherChalet:'木屋总价',voucherExtra:'附加项目总价',
- voucherOnline:'在线已付 / 应付金额',voucherDeposit:'可退还安全押金（抵达时支付）',
- voucherTimes:'入住时间 下午2:00 · 退房时间 中午12:00',
- voucherThanks:'感谢您选择 Sabandar Leisure Rides & Chalets。',
- voucherDisclaimer:'示范电子凭证，并非正式预订确认或付款证明。',
- noAddon:'未选择',free:'免费',perPax:'每人',perSet:'每套',
- perMattress:'每张床垫 / 每晚',ridersNote:'每人价格仅计算骑乘者，不是所有住宿宾客。',
- horse:'日落海滩骑马体验（20分钟）',
- atv:'海岸与红树林 ATV 导览骑行',
- bbq:'海滨海鲜与鸡肉烧烤晚餐套餐',
- mattress:'额外地垫与干净床单套装',
- expiry:'临时保留日期将在以下时间后过期：',expired:'两小时保留期限已结束。请返回第一步重新开始。',
- holdInfo:'日期暂时保留两小时。期限结束前可暂不上传付款截图。',
- waAvailability:'想先查询木屋或骑马/ATV时段吗？欢迎通过 WhatsApp 联系我们',
- continue:'继续付款 →',voucherSaved:'已保存凭证',
- copiedSummary:'预订摘要已复制。请使用 Chrome/Safari 下载。',
- paymentRequired:'请先上传付款截图，再生成凭证。',
- voucherID:'凭证编号'
-}
-};
+banner:"示例设计 · 非官方演示",skip:"跳到内容",langLabel:"语言",docTitle:"Puncak Bannag Valley View — 预订演示（示例）",
+badge:"克罗克山脉 · 担布南高地",heroH:"在克罗克山脉的云海之上醒来",
+heroP:"凉爽的薄雾、宁静的山谷与木屋，位于担布南高地——从亚庇出发约75分钟风景车程。",
+heroAlt:"日出时薄雾笼罩的克罗克山脉山谷",altSuffix:"住宿照片，克罗克山脉高地",
+searchTitle:"快速住宿搜索",sCheckin:"入住日期",sCheckout:"退房日期",adults:"成人",children:"儿童",searchBtn:"查看山谷住宿",
+n1:"1晚",nN:"{n}晚",pax:"{n}人",paxMax:"{n}人（最多{m}人）",
+facTitle:"山谷设施",facSub:"为宁静的高地之旅准备的一切。",
+f1t:"全景山谷日出露台",f1d:"观赏旭日升起于山谷之上（视天气而定）。",
+f2t:"凉爽的高地气候",f2d:"清新多雾的空气，远离低地的炎热。",
+f3t:"私人烧烤与火锅阳台",f3d:"在薄雾弥漫的夜晚围炉烧烤或打边炉。",
+f4t:"所有浴室均有热水",f4d:"山间微凉的一天后，享受温暖的淋浴。",
+f5t:"免费围栏停车场",f5d:"场地内提供安全的免费停车位。",
+f6t:"邻近玛花瀑布与大王花保护区",f6d:"大自然景点就在附近。",
+staysTitle:"选择您的山谷住宿",staysSub:"所示价格均为每晚“直订优惠价”。",
+tabsLabel:"筛选住宿",tabAll:"全部住宿",tabCouple:"双人木屋（2人）",tabFam:"A字屋与家庭别墅（4–10人）",
+perNight:"/ 晚",fromSaver:"直订优惠价",book:"预订此住宿",fitOk:"可容纳{n}位客人",fitNo:"最多{m}人，不适合{n}位",
+searchSummary:"您的搜索：{a} → {b} · {n} · {g}位客人",
+c1n:"山谷薄雾双人木屋",c1b:"1张大号双人床",c1f:"私人日出山谷阳台、热水淋浴、咖啡茶角",
+c2n:"克罗克山脉A字木屋",c2b:"1张大号双人床 + 2张阁楼单人床",c2f:"面向云雾山丘的全景玻璃山墙、私人热水淋浴",
+c3n:"班纳格两卧高地套房",c3b:"2张特大双人床 + 2张单人床",c3f:"私人烧烤阳台、客厅、小厨房",
+c4n:"担布南山谷大别墅",c4b:"3张特大双人床 + 2张单人床",c4f:"宽敞的云海露台、完整厨房与烧烤坑，适合家庭度假",
+hrTitle:"住宿须知",tIn:"下午3:00",tOut:"上午11:00",
+hr1:"入住 {a} · 退房 {b}",hr2:"{d}可退还保证金（到达时支付）",hr3:"穆斯林友善场地——不提供猪肉与酒类",
+hr4:"经由三马丁（Penampang）–担布南的柏油公路抵达（距亚庇约75分钟）",hr5:"夜晚凉爽多雾，请带上外套。",
+locTitle:"找到我们",locP:"打开您常用的导航应用即可获取路线。",openMaps:"在谷歌地图中打开",openWaze:"在 Waze 中打开",
+footCredit:"互动网页演示由 @_HSTUDIO24 制作",footDisc:"示例设计 · 与商家无官方关联。",
+dTitle:"预订您的住宿",close:"关闭",stepI1:"详情",stepI2:"付款",pill:"已保存凭证 {id} · 查看",
+lblUnit:"住宿",lblTier:"价格方案",lblAddons:"附加服务（选填）",lblGuests:"客人",dec:"减少",inc:"增加",maxGuests:"此住宿最多{m}位客人",
+t_saver:"直订优惠价（Direct Saver）",td_saver:"100%全额付款 · 最优价格 · 入住前7天通知可免费改期1次。",
+t_flex:"即时优先／灵活价（+15%）",td_flex:"优先确认 · 入住前48小时可免费改期或取消。",
+a1n:"高地鸡肉海鲜火锅套餐",a1d:"每套{p} · 每套适合4人",
+a2n:"烧烤炉、木炭与引火套装",a2d:"每套{p}",
+a3n:"加床垫与厚冬被",a3d:"每张床垫每晚{p} · 每间最多2张",
+lblName:"客人全名",lblPhone:"WhatsApp号码",lblArr:"预计抵达时间（选填）",lblNotes:"备注（选填）",phName:"您的全名",phNotes:"特殊要求、庆祝活动、饮食需求…",
+sumTitle:"价格摘要",sumStay:"住宿合计",sumAddons:"附加服务合计",sumPay:"线上应付金额",sumDeposit:"到达时支付（可退还）",sumDepNote:"保证金——不包含在线上付款中。",
+continue:"继续付款",back:"返回",gen:"生成正式预订凭证",
+eName:"请输入您的全名。",ePhone:"请输入有效的马来西亚手机号码（例如 012-345 6789）。",eIn:"入住日期不能是过去的日期。",eOut:"退房日期必须至少在入住后1晚。",eDate:"请选择有效日期。",
+eAdult:"至少需要1位成人。",eCap:"此住宿的客人总数不能超过{m}人。",eCapAll:"我们最大的别墅最多可容纳10位客人。",eFix:"请修正标记的字段。",
+eSlip:"请上传付款凭证截图后继续。",eFile:"请选择图片文件（最大8MB）。",
+payTitle:"通过 DuitNow 二维码／银行转账付款",payAmount:"转账金额",payAcc:"账户名称",payNo:"账号",copy:"复制",copied:"已复制到剪贴板",copyFail:"复制失败，请手动复制。",
+payDemo:"仅为演示——占位付款信息",payNotice:"需全额支付100%住宿费用以锁定日期（无部分订金）。",
+slipTitle:"付款凭证截图",slipOpt:"（保留期结束前可选）",slipPick:"点击上传凭证图片",slipRemove:"移除",slipAlt:"付款凭证预览",
+hold:"日期保留时间",holdExp:"您的2小时保留已过期。请检查资料并重新开始。",
+chatQ:"转账前想先确认山谷木屋的空房情况？",chatLink:"通过WhatsApp联系我们",
+waAvail:"您好，我想查询{u}从{a}至{b}、{g}位客人的空房情况。",
+waNote:"WhatsApp 无法自动附加图片。点击发送后，请在聊天中附上您的付款凭证截图。",
+vTitle:"预订凭证",vId:"凭证编号",vCheckin:"入住",vCheckout:"退房",vNights:"晚数",vAddons:"附加服务",vNone:"无",vArrival:"抵达时间",vNotes:"备注",
+vSlip:"付款凭证",vSlipYes:"已上传——请在WhatsApp聊天中附上",vSlipNo:"尚未提供",vDep:"{d}可退还保证金，于到达时支付。",
+guestsFmt:"{a}位成人 · {c}位儿童",
+btnSave:"保存凭证 (PNG)",btnShare:"分享凭证",btnWA:"通过WhatsApp发送预订",btnCopy:"复制预订摘要",hintBrowser:"无法下载？请在 Chrome/Safari 中打开以下载。",
+tSaved:"凭证图片已保存",tShot:"请截屏保存",tCopiedSum:"预订摘要已复制",tCreated:"凭证已生成",tClamp:"已按此住宿的容量调整客人人数。"
+}};
+const LOCALE={en:'en-GB',ms:'ms-MY',zh:'zh-CN'}, HTML_LANG={en:'en',ms:'ms',zh:'zh-Hans'};
 
-/* =========================================================
-   STAY AND ADD-ON DATA
-========================================================= */
-const STAYS = [
- {id:'couple',group:'couple',name:'Sabandar Breeze Couple Chalet',capacity:2,rate:220,beds:'1 King Bed',description:{
- en:'A romantic coastal hideaway with a private porch.',
- ms:'Penginapan romantik pesisir pantai dengan anjung persendirian.',
- zh:'浪漫的海岸度假木屋，配有私人门廊。'
- },features:{
- en:['Air-conditioning','En-suite hot shower','Private porch','Complimentary breakfast & park entry'],
- ms:['Penyaman udara','Pancuran air panas sendiri','Anjung persendirian','Sarapan & tiket masuk taman percuma'],
- zh:['空调','独立热水淋浴','私人门廊','免费早餐及园区入场']
- },image:'https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1000&q=85',alt:'Coastal couple chalet with a relaxed tropical atmosphere'},
- {id:'family',group:'family',name:'Sunset Palm Family Chalet',capacity:4,rate:350,beds:'2 Queen Beds',description:{
- en:'A spacious terrace close to the beach.',
- ms:'Teres luas berhampiran pantai.',
- zh:'靠近海滩，设有宽敞露台。'
- },features:{
- en:['Air-conditioning','Hot shower','Beachside terrace','Breakfast included'],
- ms:['Penyaman udara','Pancuran air panas','Teres berhampiran pantai','Termasuk sarapan'],
- zh:['空调','热水淋浴','海滩旁露台','包含早餐']
- },image:'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1000&q=85',alt:'Tropical family chalet with a resort-style pool setting'},
- {id:'mangrove',group:'family',name:'Mangrove Horizon 2-Bedroom Chalet',capacity:6,rate:490,beds:'2 King Beds + 2 Singles',description:{
- en:'A two-bedroom escape with a private BBQ patio and living lounge.',
- ms:'Penginapan dua bilik dengan patio BBQ persendirian dan ruang santai.',
- zh:'两间卧室，配有私人烧烤露台及休息客厅。'
- },features:{
- en:['2 bathrooms','Private BBQ patio','Living lounge','Breakfast included'],
- ms:['2 bilik mandi','Patio BBQ persendirian','Ruang santai','Termasuk sarapan'],
- zh:['2间浴室','私人烧烤露台','休息客厅','包含早餐']
- },image:'https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1000&q=85',alt:'Tropical resort accommodation with a pool and coastal atmosphere'},
- {id:'villa',group:'family',name:'Grand Sabandar Family Villa',capacity:10,rate:690,beds:'3 King Beds + 2 Singles',description:{
- en:'A private courtyard villa with full pantry and BBQ pit, ideal for family gatherings and company retreats.',
- ms:'Vila halaman persendirian dengan pantri lengkap dan ruang BBQ, sesuai untuk perjumpaan keluarga dan retreat syarikat.',
- zh:'设有私人庭院、完整食品储藏室及烧烤区，适合家庭聚会与公司活动。'
- },features:{
- en:['Private courtyard','Full pantry & BBQ pit','Ideal for gatherings','Breakfast included'],
- ms:['Halaman persendirian','Pantri lengkap & ruang BBQ','適合家庭聚會','Termasuk sarapan'],
- zh:['私人庭院','完整食品储藏室及烧烤区','适合团体聚会','包含早餐']
- },image:'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=85',alt:'Large luxury family villa with landscaped garden'}
-];
+/* ============ HELPERS ============ */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const RM=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lang='en';
+function t(k,v){const s=(I[lang]&&I[lang][k]!=null?I[lang][k]:(I.en[k]!=null?I.en[k]:k));return s.replace(/\{(\w+)\}/g,(m,x)=>v&&x in v?v[x]:m)}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rm=n=>'RM '+Math.round(n).toLocaleString('en-US');
+const todayKL=()=>new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
+const addDays=(s,n)=>{const d=new Date(s+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')&&!isNaN(Date.parse(s+'T00:00:00Z'));
+const diffDays=(a,b)=>Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/864e5);
+const fmtDate=s=>validDate(s)?new Date(s+'T00:00:00Z').toLocaleDateString(LOCALE[lang],{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):'—';
+const nightsLbl=n=>n===1?t('n1'):t('nN',{n});
+const unitOf=id=>UNITS.find(u=>u.id===id);
+const rateOf=(u,tier)=>tier==='flex'?Math.round(u.price*115/100):u.price;
+const paxLabel=u=>u.cap===String(u.max)?t('pax',{n:u.max}):t('paxMax',{n:u.cap,m:u.max});
+const phoneOK=v=>/^(60|0)1\d{8,9}$/.test(String(v).replace(/[\s\-()]/g,'').replace(/^\+/,''));
 
-const ADDONS = [
- {id:'horse',price:45,mode:'pax',nameKey:'horse'},
- {id:'atv',price:85,mode:'pax',nameKey:'atv'},
- {id:'bbq',price:110,mode:'set',nameKey:'bbq'},
- {id:'mattress',price:25,mode:'night',nameKey:'mattress'}
-];
+/* ============ STATE ============ */
+const S={unit:'c1',tier:'saver',add:{},ci:addDays(todayKL(),1),co:addDays(todayKL(),2),ad:2,ch:0,name:'',phone:'',arr:'',notes:'',step:1,slip:null,holdEnd:null};
+let filter='all',searched=false,curV=null,activeModal=null,lastFocus=null,tmr=null;
+const unit=()=>unitOf(S.unit);
 
-/* =========================================================
-   SAFE STORAGE HELPERS
-========================================================= */
-function storageGet(key){
- try{return localStorage.getItem(key)}catch(e){return null}
+function calc(s){
+  const u=unitOf(s.unit),rate=rateOf(u,s.tier);
+  const n=validDate(s.ci)&&validDate(s.co)?Math.max(0,diffDays(s.ci,s.co)):0;
+  const stay=rate*n;
+  const lines=ADDONS.filter(a=>s.add[a.id]).map(a=>{const q=s.add[a.id];return{id:a.id,q,perNight:a.perNight,amt:a.price*q*(a.perNight?n:1)}});
+  const addT=lines.reduce((x,l)=>x+l.amt,0);
+  return{u,rate,n,stay,lines,addT,pay:stay+addT};
 }
-function storageSet(key,value){
- try{localStorage.setItem(key,value);return true}catch(e){return false}
-}
-function storageRemove(key){
- try{localStorage.removeItem(key)}catch(e){}
+function bdHTML(c){
+  const nl=nightsLbl(c.n);
+  const al=c.lines.length?c.lines.map(l=>`<small>${esc(t(l.id+'n'))} × ${l.q}${l.perNight?' × '+esc(nl):''} = ${rm(l.amt)}</small>`).join(''):`<small>${t('vNone')}</small>`;
+  return `<div class="r"><span>${t('sumStay')}<small>${rm(c.rate)} × ${esc(nl)}</small></span><b>${rm(c.stay)}</b></div>
+  <div class="r"><span>${t('sumAddons')}${al}</span><b>${rm(c.addT)}</b></div>
+  <div class="r tot"><span>${t('sumPay')}</span><b>${rm(c.pay)}</b></div>
+  <div class="r dep"><span>${t('sumDeposit')}<small>${t('sumDepNote')}</small></span><b>${rm(DEPOSIT)}</b></div>`;
 }
 
-let language='en';
-let selectedStay='couple';
-let selectedRate='direct';
-let guestAdults=2;
-let guestChildren=0;
-let addonQuantities={horse:0,atv:0,bbq:0,mattress:0};
-let currentStep=1;
-let uploadedFile=null;
-let uploadedData='';
-let currentVoucher=null;
-let previousFocus=null;
-let holdEnd=0;
-let holdInterval=null;
-let holdExpired=false;
-let toastTimeout=null;
-let voucherMode='new';
-
-const $=id=>document.getElementById(id);
-const t=key=>T[language]?.[key]??T.en[key]??key;
-const currentStay=()=>STAYS.find(s=>s.id===selectedStay)||STAYS[0];
-const money=n=>'RM '+Math.round(n).toLocaleString('en-MY');
-const dateToday=()=>new Intl.DateTimeFormat('en-CA',{
- timeZone:'Asia/Kuala_Lumpur',year:'numeric',month:'2-digit',day:'2-digit'
-}).format(new Date());
-const addDays=(date,n)=>{
- const d=new Date(date+'T12:00:00');
- d.setDate(d.getDate()+n);
- return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-};
-const dateDiff=(a,b)=>{
- if(!a||!b)return 0;
- return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/86400000);
-};
-const fmtDate=d=>d?new Date(d+'T12:00:00').toLocaleDateString(
- language==='zh'?'zh-CN':language==='ms'?'ms-MY':'en-MY',
- {day:'numeric',month:'short',year:'numeric'}):'—';
-
-function showToast(message){
- const el=$('toast');
- el.textContent=message;
- el.classList.add('show');
- clearTimeout(toastTimeout);
- toastTimeout=setTimeout(()=>el.classList.remove('show'),2800);
-}
-
-/* =========================================================
-   LANGUAGE RENDERING
-========================================================= */
-function applyLanguage(){
- document.documentElement.lang=language==='ms'?'ms':language==='zh'?'zh-CN':'en';
- $('languageSelect').value=language;
-
- document.querySelectorAll('[data-i18n]').forEach(el=>{
-  const key=el.dataset.i18n;
-  if(T[language]?.[key]!==undefined)el.innerHTML=t(key);
- });
- document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
-  el.placeholder=t(el.dataset.i18nPlaceholder);
- });
-
- renderStays();
- renderRules();
- renderDrawer();
- renderVoucherPill();
- updateMaps();
- updatePrice();
- if(currentVoucher && $('voucherOverlay').classList.contains('open'))renderVoucher(currentVoucher);
-}
-
-$('languageSelect').addEventListener('change',e=>{
- language=T[e.target.value]?e.target.value:'en';
- storageSet(CONFIG.STORAGE_LANGUAGE,language);
- applyLanguage();
-});
-
-function updateMaps(){
- const q=encodeURIComponent(CONFIG.MAPS_QUERY);
- $('googleMapsLink').href='https://www.google.com/maps/search/?api=1&query='+q;
- $('wazeLink').href='https://waze.com/ul?q='+q+'&navigate=yes';
-}
-
-/* =========================================================
-   STAYS / FILTERS
-========================================================= */
-function renderStays(filter='all'){
- const grid=$('stayGrid');
- const items=STAYS.filter(s=>filter==='all'||s.group===filter);
- grid.innerHTML=items.map(s=>`
- <article class="stay-card reveal visible">
-  <div class="stay-image">
-   <img src="${s.image}" alt="${s.alt}" loading="lazy" onerror="this.style.display='none'">
-   <span class="stay-tag">${t('directSaver')}</span>
-  </div>
-  <div class="stay-content">
-   <h3>${s.name}</h3>
-   <div class="stay-desc">${s.description[language]||s.description.en}</div>
-   <div class="stay-meta">
-    <span class="meta-chip">👥 ${s.id==='villa'?'8–10':s.capacity} ${t('pax')}</span>
-    <span class="meta-chip">🛏 ${s.beds}</span>
-   </div>
-   <ul class="stay-features">
-    ${s.features[language].map(f=>`<li>${f}</li>`).join('')}
-   </ul>
-   <div class="stay-bottom">
-    <div class="price"><strong>${money(s.rate)}</strong><span>${t('perNight')}</span></div>
-    <button class="btn btn-primary" onclick="bookStay('${s.id}')" data-i18n="bookStay">${t('bookStay')}</button>
-   </div>
-  </div>
- </article>`).join('');
-}
-
-function filterStays(filter,button){
- document.querySelectorAll('.filter-tab').forEach(b=>{
-  b.classList.remove('active');
-  b.setAttribute('aria-selected','false');
- });
- button.classList.add('active');
- button.setAttribute('aria-selected','true');
- renderStays(filter);
-}
-
-/* =========================================================
-   HOUSE RULES
-========================================================= */
-function renderRules(){
- const keys=['rule1','rule2','rule3'];
- if(CONFIG.HALAL_CLAIM)keys.push('rule4');
- keys.push('rule5','rule6');
- $('rulesList').innerHTML=keys.map(k=>`
- <div class="rule"><span class="rule-mark">✓</span><span>${t(k)}</span></div>
- `).join('');
-}
-
-/* =========================================================
-   DATE VALIDATION AND QUICK SEARCH
-========================================================= */
-function setupDates(){
- const today=dateToday();
- const tomorrow=addDays(today,1);
- $('searchCheckin').min=today;
- $('searchCheckin').value=tomorrow;
- $('searchCheckout').min=addDays(tomorrow,1);
- $('searchCheckout').value=addDays(tomorrow,1);
- $('bookingCheckin').min=today;
- $('bookingCheckin').value=tomorrow;
- $('bookingCheckout').min=addDays(tomorrow,1);
- $('bookingCheckout').value=addDays(tomorrow,1);
-
- $('searchCheckin').addEventListener('change',()=>{
-  $('searchCheckout').min=addDays($('searchCheckin').value,1);
-  if($('searchCheckout').value< $('searchCheckout').min){
-   $('searchCheckout').value=$('searchCheckout').min;
+/* ============ UI UTILS ============ */
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;$('#toasts').appendChild(d);setTimeout(()=>d.remove(),3200)}
+async function copyText(s){
+  try{await navigator.clipboard.writeText(s);return true}catch(e){
+    const prev=document.activeElement;
+    try{const a=document.createElement('textarea');a.value=s;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0;top:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();if(prev&&prev.focus)prev.focus();return ok}catch(_){return false}
   }
- });
- $('bookingCheckin').addEventListener('change',()=>{
-  $('bookingCheckout').min=addDays($('bookingCheckin').value,1);
-  if($('bookingCheckout').value<$('bookingCheckout').min){
-   $('bookingCheckout').value=$('bookingCheckout').min;
-  }
-  updatePrice();
- });
- $('bookingCheckout').addEventListener('change',updatePrice);
 }
+function setErr(id,msg){const e=$('#'+id);e.textContent=msg||'';e.hidden=!msg}
+function clearErrs(){$$('.err').forEach(e=>{if(e.id!=='heroErr'){e.hidden=true;e.textContent=''}});$$('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));$('#banner').hidden=true}
+function banner(m){const b=$('#banner');b.textContent=m;b.hidden=false}
 
-function searchStays(){
- const ci=$('searchCheckin').value;
- const co=$('searchCheckout').value;
- if(ci<dateToday()||dateDiff(ci,co)<1){
-  showToast(t('errDate'));return;
- }
- $('bookingCheckin').value=ci;
- $('bookingCheckout').value=co;
- guestAdults=Math.max(1,Number($('searchAdults').value));
- guestChildren=Number($('searchChildren').value);
- updateCounters();
- updatePrice();
- document.querySelectorAll('.filter-tab').forEach(b=>{
-  b.classList.toggle('active',b.dataset.filter==='all');
-  b.setAttribute('aria-selected',b.dataset.filter==='all'?'true':'false');
- });
- renderStays('all');
- $('stays').scrollIntoView({behavior:reducedMotion?'auto':'smooth'});
+/* modal manager */
+function openModal(el){
+  lastFocus=document.activeElement;
+  const ov=$('#overlay');el.hidden=false;ov.hidden=false;void el.offsetWidth;
+  el.classList.add('open');ov.classList.add('open');
+  document.body.classList.add('lock');try{$('#page').inert=true}catch(e){}
+  activeModal=el;setTimeout(()=>el.focus({preventScroll:true}),30);
 }
-
-/* =========================================================
-   DRAWER OPEN / CLOSE / FOCUS TRAP
-========================================================= */
-const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function openDrawer(stayId){
- previousFocus=document.activeElement;
- if(stayId)selectedStay=stayId;
-
- if($('bookingCheckin').value<dateToday()){
-  $('bookingCheckin').value=addDays(dateToday(),1);
-  $('bookingCheckout').value=addDays(dateToday(),2);
- }
- renderDrawer();
- $('drawerOverlay').classList.add('open');
- $('bookingDrawer').classList.add('open');
- $('bookingDrawer').setAttribute('aria-hidden','false');
- document.body.classList.add('locked');
- setTimeout(()=>$('bookingDrawer').querySelector('.close-btn').focus(),150);
+function closeModal(skipFocus){
+  const el=activeModal;if(!el)return;activeModal=null;
+  const ov=$('#overlay');el.classList.remove('open');ov.classList.remove('open');
+  try{$('#page').inert=false}catch(e){}document.body.classList.remove('lock');
+  stopTimer();
+  const fin=()=>{el.hidden=true;if(!activeModal)ov.hidden=true};
+  RM()?fin():setTimeout(fin,300);
+  if(!skipFocus&&lastFocus&&lastFocus.focus)lastFocus.focus();
 }
-
-function closeDrawer(){
- $('drawerOverlay').classList.remove('open');
- $('bookingDrawer').classList.remove('open');
- $('bookingDrawer').setAttribute('aria-hidden','true');
- document.body.classList.remove('locked');
- if(previousFocus&&previousFocus.focus)previousFocus.focus();
-}
-
-function trapFocus(e){
- if(e.key!=='Tab'||!$('bookingDrawer').classList.contains('open'))return;
- const focusables=[...$('bookingDrawer').querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),a[href]')].filter(el=>el.offsetParent!==null);
- if(!focusables.length)return;
- const first=focusables[0],last=focusables[focusables.length-1];
- if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
- else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
-}
+function swapTo(el){const lf=lastFocus;closeModal(true);openModal(el);lastFocus=lf}
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){
-  if($('voucherOverlay').classList.contains('open'))closeVoucher();
-  else if($('bookingDrawer').classList.contains('open'))closeDrawer();
- }
- trapFocus(e);
+  if(!activeModal)return;
+  if(e.key==='Escape'){e.preventDefault();closeModal();return}
+  if(e.key==='Tab'){
+    const f=$$('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])',activeModal).filter(x=>!x.closest('[hidden]')&&x.getClientRects().length);
+    if(!f.length){e.preventDefault();return}
+    const first=f[0],last=f[f.length-1],a=document.activeElement;
+    if(e.shiftKey&&(a===first||a===activeModal)){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&a===last){e.preventDefault();first.focus()}
+  }
+});
+$('#overlay').addEventListener('click',()=>closeModal());
+$('#dClose').addEventListener('click',()=>closeModal());
+$('#vClose').addEventListener('click',()=>closeModal());
+
+/* reveal */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1}):null;
+function observe(){$$('.reveal:not(.in)').forEach(el=>io&&!RM()?io.observe(el):el.classList.add('in'))}
+
+/* ============ i18n ============ */
+function applyI18n(){
+  $$('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));
+  $$('[data-i18n-ph]').forEach(e=>e.placeholder=t(e.dataset.i18nPh));
+  $$('[data-i18n-alt]').forEach(e=>e.alt=t(e.dataset.i18nAlt));
+  $$('[data-i18n-label]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.i18nLabel)));
+  document.title=t('docTitle');
+}
+function setLang(l,save){
+  if(!I[l])l='en';lang=l;document.documentElement.lang=HTML_LANG[l];
+  if(save)store.set('pbv_lang',l);
+  $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+  applyI18n();renderDynamic();
+}
+function renderDynamic(){
+  const sel=$('#f-unit');sel.innerHTML=UNITS.map(u=>`<option value="${u.id}">${esc(t(u.id+'n'))} (${esc(paxLabel(u))})</option>`).join('');sel.value=S.unit;
+  ADDONS.forEach(a=>{$('#ad-'+a.id).textContent=t(a.id+'d',{p:rm(a.price)})});
+  const items=[t('hr1',{a:t('tIn'),b:t('tOut')}),t('hr2',{d:rm(DEPOSIT)})];
+  if(HALAL_CLAIM)items.push(t('hr3'));items.push(t('hr4'),t('hr5'));
+  $('#rules').innerHTML=items.map(x=>`<li>${esc(x)}</li>`).join('');
+  renderCards(true);renderFit();renderPill();update();
+  $('#accName').textContent=ACCOUNT_NAME;$('#accNo').textContent=ACCOUNT_NUMBER;
+  if(activeModal===$('#vModal'))renderVoucher();
+}
+
+/* ============ HERO / STAYS ============ */
+function fillHero(){
+  $('#h-ci').min=todayKL();$('#h-ci').value=S.ci;$('#h-co').min=validDate(S.ci)?addDays(S.ci,1):todayKL();$('#h-co').value=S.co;
+  $('#h-ad').value=Math.min(10,S.ad);$('#h-ch').value=Math.min(9,S.ch);
+}
+function heroChange(e){
+  const id=e.target.id;
+  if(id==='h-ci'){S.ci=e.target.value;if(validDate(S.ci)&&(!validDate(S.co)||diffDays(S.ci,S.co)<1)){S.co=addDays(S.ci,1);$('#h-co').value=S.co}if(validDate(S.ci))$('#h-co').min=addDays(S.ci,1)}
+  else if(id==='h-co')S.co=e.target.value;
+  else if(id==='h-ad')S.ad=+e.target.value;
+  else if(id==='h-ch')S.ch=+e.target.value;
+  renderCards(true);
+}
+function renderFit(){
+  const n=$('#fitNote');
+  if(!searched){n.hidden=true;return}
+  n.hidden=false;n.textContent=t('searchSummary',{a:fmtDate(S.ci),b:fmtDate(S.co),n:nightsLbl(Math.max(0,diffDays(S.ci,S.co))),g:S.ad+S.ch});
+}
+function renderCards(inst){
+  const g=S.ad+S.ch,list=UNITS.filter(u=>filter==='all'||u.grp===filter);
+  $('#cards').innerHTML=list.map(u=>{
+    const ok=g<=u.max;
+    return `<article class="card reveal${inst?' in':''}">
+      <div class="ph"><img src="${u.img}" alt="${esc(t(u.id+'n')+' — '+t('altSuffix'))}" loading="lazy" style="${u.style}" onerror="this.style.display='none'"></div>
+      <div class="cb">
+        <div class="meta"><span class="chip">${esc(paxLabel(u))}</span><span class="chip ${ok?'ok':'no'}">${esc(ok?t('fitOk',{n:g}):t('fitNo',{m:u.max,n:g}))}</span></div>
+        <h3>${esc(t(u.id+'n'))}</h3>
+        <p class="beds">${esc(t(u.id+'b'))}</p>
+        <p class="feat">${esc(t(u.id+'f'))}</p>
+        <div class="price"><strong>${rm(u.price)}</strong><span>${t('perNight')}</span><small>${t('fromSaver')}</small></div>
+        <button type="button" class="btn btn-primary" data-book="${u.id}">${t('book')}</button>
+      </div></article>`}).join('');
+  observe();
+}
+function setFilter(f){
+  filter=f;$$('.tab').forEach(b=>{const on=b.dataset.f===f;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});
+  $('#cards').setAttribute('aria-labelledby','tab-'+f);renderCards(false);
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)setFilter(b.dataset.f)});
+$('#tabs').addEventListener('keydown',e=>{
+  const tabs=$$('.tab');let i=tabs.indexOf(document.activeElement);if(i<0)return;
+  if(e.key==='ArrowRight')i=(i+1)%tabs.length;else if(e.key==='ArrowLeft')i=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=tabs.length-1;else return;
+  e.preventDefault();tabs[i].focus();setFilter(tabs[i].dataset.f);
+});
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(b)openDrawer(b.dataset.book)});
+['h-ci','h-co','h-ad','h-ch'].forEach(id=>$('#'+id).addEventListener('change',heroChange));
+$('#searchForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const today=todayKL(),he=$('#heroErr');let msg='';
+  if(!validDate(S.ci)||!validDate(S.co))msg=t('eDate');
+  else if(S.ci<today)msg=t('eIn');
+  else if(diffDays(S.ci,S.co)<1)msg=t('eOut');
+  else if(S.ad+S.ch>10)msg=t('eCapAll');
+  if(msg){he.textContent=msg;he.hidden=false;return}
+  he.hidden=true;searched=true;renderCards(true);renderFit();
+  $('#stays').scrollIntoView({behavior:RM()?'auto':'smooth',block:'start'});
+});
+$('#skip').addEventListener('click',e=>{e.preventDefault();const m=$('#main');m.focus({preventScroll:true});m.scrollIntoView({behavior:RM()?'auto':'smooth'})});
+
+/* ============ DRAWER ============ */
+function buildAddons(){
+  $('#addons').innerHTML=ADDONS.map(a=>`<div class="addon-row">
+    <label class="addon"><input type="checkbox" data-a="${a.id}" id="chk-${a.id}"><span class="a-t"><b data-i18n="${a.id}n"></b><small id="ad-${a.id}"></small></span></label>
+    <div class="qrow" id="stp-${a.id}" hidden><div class="stp"><button type="button" class="sb" id="qm-${a.id}" data-q="${a.id}:-1" data-i18n-label="dec" aria-label="Decrease">−</button><output id="q-${a.id}" aria-live="polite">1</output><button type="button" class="sb" id="qp-${a.id}" data-q="${a.id}:1" data-i18n-label="inc" aria-label="Increase">+</button></div></div></div>`).join('');
+}
+function clampGuests(notify){
+  const u=unit();let ch=false;
+  if(S.ad<1)S.ad=1;if(S.ad>u.max){S.ad=u.max;ch=true}
+  if(S.ch<0)S.ch=0;if(S.ad+S.ch>u.max){S.ch=u.max-S.ad;ch=true}
+  if(ch&&notify)toast(t('tClamp'));
+}
+function update(){
+  const u=unit(),c=calc(S),tot=S.ad+S.ch;
+  $('#v-ad').textContent=S.ad;$('#v-ch').textContent=S.ch;
+  $('#adm').disabled=S.ad<=1;$('#chm').disabled=S.ch<=0;$('#adp').disabled=tot>=u.max;$('#chp').disabled=tot>=u.max;
+  $('#capHint').textContent=t('maxGuests',{m:u.max});
+  $('#nights').textContent=c.n>0?nightsLbl(c.n):'—';
+  $('#tp-saver').textContent=rm(rateOf(u,'saver'))+' '+t('perNight');$('#tp-flex').textContent=rm(rateOf(u,'flex'))+' '+t('perNight');
+  ADDONS.forEach(a=>{const q=S.add[a.id];$('#chk-'+a.id).checked=!!q;$('#stp-'+a.id).hidden=!q;$('#q-'+a.id).textContent=q||1;$('#qm-'+a.id).disabled=!q||q<=1;$('#qp-'+a.id).disabled=!q||q>=a.max});
+  $('#bd').innerHTML=bdHTML(c);
+  $('#fTotal').textContent=rm(c.pay);$('#payAmt').textContent=rm(c.pay);
+  $('#fDep').textContent='+ '+rm(DEPOSIT)+' · '+t('sumDeposit');
+  $('#chatLink').href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(t('waAvail',{u:t(u.id+'n'),a:fmtDate(S.ci),b:fmtDate(S.co),g:tot}));
+  const he=$('#h-ad');if(he){$('#h-ad').value=Math.min(10,S.ad);$('#h-ch').value=Math.min(9,S.ch);$('#h-ci').value=S.ci;$('#h-co').value=S.co}
+  genState();
+}
+function renderPill(){
+  const v=loadVoucher(),p=$('#vPill');
+  if(v){p.hidden=false;p.textContent=t('pill',{id:v.id})}else p.hidden=true;
+}
+function loadVoucher(){
+  try{const v=JSON.parse(store.get('pbv_voucher')||'null');return v&&v.id&&unitOf(v.unit)&&validDate(v.ci)?v:null}catch(e){return null}
+}
+function fillDrawer(){
+  const today=todayKL();
+  $('#f-unit').value=S.unit;$$('input[name=tier]').forEach(r=>r.checked=r.value===S.tier);
+  $('#f-ci').min=today;$('#f-ci').value=S.ci;$('#f-co').min=validDate(S.ci)?addDays(S.ci,1):today;$('#f-co').value=S.co;
+  $('#f-name').value=S.name;$('#f-phone').value=S.phone;$('#f-arr').value=S.arr;$('#f-notes').value=S.notes;
+  clearErrs();
+}
+function openDrawer(id){
+  if(id)S.unit=id;
+  if(!validDate(S.ci)||S.ci<todayKL()){S.ci=addDays(todayKL(),1);S.co=addDays(S.ci,1)}
+  clampGuests(true);fillDrawer();renderPill();showStep(1);
+  if(activeModal)swapTo($('#drawer'));else openModal($('#drawer'));
+}
+function showStep(n){
+  S.step=n;
+  $('#step1').hidden=n!==1;$('#step2').hidden=n!==2;$('#foot1').hidden=n!==1;$('#foot2').hidden=n!==2;
+  $('#si1').className=n===1?'on':'';$('#si2').className=n===2?'on':'';
+  $('#si1').setAttribute('aria-current',n===1?'step':'false');$('#si2').setAttribute('aria-current',n===2?'step':'false');
+  $('#dBody').scrollTop=0;
+  if(n===2){
+    const inst=BOOKING_MODE==='INSTANT_100';
+    $('#slipReq').hidden=!inst;$('#slipOpt').hidden=inst;$('#holdBox').hidden=inst;
+    if(!inst)startHold();
+  }else stopTimer();
+  update();
+}
+$('#vPill').addEventListener('click',()=>{const v=loadVoucher();if(v){curV=v;renderVoucher();swapTo($('#vModal'))}});
+
+/* step-1 inputs */
+$('#step1').addEventListener('input',e=>{
+  const id=e.target.id;
+  if(id==='f-name')S.name=e.target.value;else if(id==='f-phone')S.phone=e.target.value;else if(id==='f-arr')S.arr=e.target.value;else if(id==='f-notes')S.notes=e.target.value;
+});
+$('#step1').addEventListener('change',e=>{
+  const el=e.target;
+  if(el.id==='f-unit'){S.unit=el.value;clampGuests(true)}
+  else if(el.name==='tier')S.tier=el.value;
+  else if(el.dataset.a){const id=el.dataset.a;if(el.checked)S.add[id]=id==='a1'?Math.min(10,Math.max(1,Math.ceil((S.ad+S.ch)/4))):1;else delete S.add[id]}
+  else if(el.id==='f-ci'){S.ci=el.value;if(validDate(S.ci)){if(!validDate(S.co)||diffDays(S.ci,S.co)<1){S.co=addDays(S.ci,1);$('#f-co').value=S.co}$('#f-co').min=addDays(S.ci,1)}}
+  else if(el.id==='f-co')S.co=el.value;
+  else return;
+  clearErrs();update();
+});
+$('#step1').addEventListener('submit',e=>e.preventDefault());
+$('#step1').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c){
+    const [k,d]=b.dataset.c.split(':');if(k==='ad')S.ad+=+d;else S.ch+=+d;clampGuests(false);clearErrs();update();
+  }else if(b.dataset.q){
+    const [id,d]=b.dataset.q.split(':'),a=ADDONS.find(x=>x.id===id);
+    S.add[id]=Math.max(1,Math.min(a.max,(S.add[id]||1)+ +d));update();
+  }
+});
+function validate1(){
+  clearErrs();let ok=true,first=null;const u=unit(),today=todayKL();
+  const bad=(id,msg,field)=>{setErr(id,msg);ok=false;const f=$('#'+field);if(f){f.setAttribute('aria-invalid','true');if(!first)first=f}};
+  if(S.name.trim().length<2)bad('err-name',t('eName'),'f-name');
+  if(!phoneOK(S.phone))bad('err-phone',t('ePhone'),'f-phone');
+  if(!validDate(S.ci)||!validDate(S.co))bad('err-in',t('eDate'),'f-ci');
+  else if(S.ci<today)bad('err-in',t('eIn'),'f-ci');
+  else if(diffDays(S.ci,S.co)<1)bad('err-out',t('eOut'),'f-co');
+  if(S.ad<1)bad('err-guests',t('eAdult'),'adp');
+  else if(S.ad+S.ch>u.max)bad('err-guests',t('eCap',{m:u.max}),'adp');
+  if(!ok){banner(t('eFix'));const f=$('#step1 [aria-invalid=true]');(f||first)&&(f||first).focus()}
+  return ok;
+}
+$('#btnNext').addEventListener('click',()=>{if(validate1())showStep(2)});
+$('#btnBack').addEventListener('click',()=>showStep(1));
+
+/* step 2 */
+function qrSVG(){
+  let s=7;const r=()=>(s=(s*1103515245+12345)&0x7fffffff)/0x7fffffff,N=25;let h='';
+  const fin=(x,y)=>(x<8&&y<8)||(x>N-9&&y<8)||(x<8&&y>N-9);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(fin(x,y))continue;if(r()>.52)h+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}
+  [[0,0],[N-7,0],[0,N-7]].forEach(([x,y])=>{h+=`<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3"/>`});
+  return `<svg viewBox="0 0 ${N} ${N}" fill="#1C2421" shape-rendering="crispEdges" role="img" aria-label="Placeholder QR">${h}</svg>`;
+}
+function genState(){
+  const inst=BOOKING_MODE==='INSTANT_100',need=inst&&!S.slip;
+  $('#btnGen').disabled=need;$('#slipHint').textContent=need?t('eSlip'):'';
+}
+$('#copyAcc').addEventListener('click',async()=>toast((await copyText(ACCOUNT_NUMBER))?t('copied'):t('copyFail')));
+$('#slip').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];setErr('err-slip','');if(!f)return;
+  if(!/^image\//.test(f.type)||f.size>8*1024*1024){setErr('err-slip',t('eFile'));e.target.value='';return}
+  if(S.slip)URL.revokeObjectURL(S.slip);
+  S.slip=URL.createObjectURL(f);$('#prevImg').src=S.slip;$('#prev').hidden=false;genState();
+});
+function resetSlip(){if(S.slip)URL.revokeObjectURL(S.slip);S.slip=null;$('#slip').value='';$('#prev').hidden=true;$('#prevImg').removeAttribute('src');genState()}
+$('#rmSlip').addEventListener('click',()=>{resetSlip();$('#slip').focus()});
+
+/* hold timer */
+function startHold(){
+  if(!S.holdEnd||S.holdEnd<=Date.now())S.holdEnd=Date.now()+HOLD_MS;
+  clearInterval(tmr);tick();tmr=setInterval(tick,1000);
+}
+function stopTimer(){clearInterval(tmr);tmr=null}
+function tick(){
+  const left=S.holdEnd-Date.now();
+  if(left<=0){stopTimer();S.holdEnd=null;showStep(1);banner(t('holdExp'));toast(t('holdExp'));return}
+  const s=Math.floor(left/1000),p=n=>String(n).padStart(2,'0');
+  $('#holdTime').textContent=`${p(Math.floor(s/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`;
+}
+
+/* generate voucher */
+function makeId(){
+  const ch='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789',a=new Uint8Array(4);
+  if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else for(let i=0;i<4;i++)a[i]=Math.random()*256;
+  let r='';for(let i=0;i<4;i++)r+=ch[a[i]%36];
+  return 'PBV-'+todayKL().replace(/-/g,'')+'-'+r;
+}
+$('#btnGen').addEventListener('click',()=>{
+  if(BOOKING_MODE==='INSTANT_100'&&!S.slip){setErr('err-slip',t('eSlip'));return}
+  const v={id:makeId(),created:todayKL(),mode:BOOKING_MODE,slip:!!S.slip,unit:S.unit,tier:S.tier,ci:S.ci,co:S.co,ad:S.ad,ch:S.ch,add:{...S.add},name:S.name.trim(),phone:S.phone.trim(),arr:S.arr,notes:S.notes.trim()};
+  store.set('pbv_voucher',JSON.stringify(v));store.set('pbv_guest',JSON.stringify({name:v.name,phone:v.phone}));
+  stopTimer();S.holdEnd=null;resetSlip();curV=v;renderVoucher();swapTo($('#vModal'));toast(t('tCreated'));
 });
 
-function bookStay(id){
- selectedStay=id;
- openDrawer();
+/* ============ VOUCHER ============ */
+function summary(v){
+  const c=calc(v),u=c.u,L=[
+    'Puncak Bannag Valley View — '+t('vTitle'),t('vId')+': '+v.id,'('+t('banner')+')','',
+    t('lblUnit')+': '+t(u.id+'n'),t('lblTier')+': '+t('t_'+v.tier),
+    t('vCheckin')+': '+fmtDate(v.ci)+' · '+t('tIn'),t('vCheckout')+': '+fmtDate(v.co)+' · '+t('tOut'),
+    t('vNights')+': '+nightsLbl(c.n),t('lblGuests')+': '+t('guestsFmt',{a:v.ad,c:v.ch}),
+    t('vAddons')+': '+(c.lines.length?c.lines.map(l=>t(l.id+'n')+' ×'+l.q).join('; '):t('vNone')),'',
+    t('sumStay')+': '+rm(c.stay),t('sumAddons')+': '+rm(c.addT),t('sumPay')+': '+rm(c.pay),t('sumDeposit')+': '+rm(DEPOSIT),'',
+    t('lblName')+': '+v.name,t('lblPhone')+': '+v.phone];
+  if(v.arr)L.push(t('vArrival')+': '+v.arr);if(v.notes)L.push(t('vNotes')+': '+v.notes);
+  L.push('',t('vSlip')+': '+t(v.slip?'vSlipYes':'vSlipNo'),MAPS_URL);
+  return L.join('\n');
 }
-
-/* =========================================================
-   DRAWER RENDERING
-========================================================= */
-function renderDrawer(){
- renderUnitChoices();
- renderRateOptions();
- renderAddons();
- updateCounters();
- updatePrice();
- $('accountNameDisplay').textContent=CONFIG.ACCOUNT_NAME;
- $('accountNumberDisplay').textContent=CONFIG.ACCOUNT_NUMBER;
- $('guestPhone').value=$('guestPhone').value||storageGet(CONFIG.STORAGE_PHONE)||'';
- $('progress1').classList.toggle('active',currentStep===1);
- $('progress2').classList.toggle('active',currentStep===2);
- $('stepOne').classList.toggle('hidden',currentStep===2);
- $('stepTwo').classList.toggle('active',currentStep===2);
- $('backAction').style.display=currentStep===2?'block':'none';
- $('drawerAction').textContent=currentStep===1?t('continuePayment'):t('generateVoucher');
- if(!T[language].generateVoucher){
-  $('drawerAction').textContent=currentStep===1?t('continuePayment'):'Generate Official Booking Voucher';
- }
- $('drawerAction').disabled=currentStep===2&&CONFIG.BOOKING_MODE==='INSTANT_100'&&!uploadedFile;
- $('uploadError').style.display='none';
- renderVoucherPill();
-}
-
-function renderUnitChoices(){
- $('unitChoices').innerHTML=STAYS.map(s=>`
- <label class="unit-choice ${selectedStay===s.id?'selected':''}">
-  <input type="radio" name="stayChoice" value="${s.id}" ${selectedStay===s.id?'checked':''} onchange="selectUnit('${s.id}')">
-  <span>${s.name}<small>${s.id==='villa'?'8–10':s.capacity} ${t('pax')} · ${money(s.rate)}${t('perNight')}</small></span>
- </label>
- `).join('');
-}
-
-function selectUnit(id){
- selectedStay=id;
- const cap=currentStay().capacity;
- const total=guestAdults+guestChildren;
- if(total>cap)guestChildren=Math.max(0,cap-guestAdults);
- if(guestAdults>cap)guestAdults=cap;
- renderUnitChoices();
- updateCounters();
- renderAddons();
- updatePrice();
-}
-
-function renderRateOptions(){
- const rates=[
-  {id:'direct',name:t('directName'),desc:t('directDesc')},
-  {id:'flex',name:t('flexName'),desc:t('flexDesc')}
- ];
- $('rateOptions').innerHTML=rates.map(r=>`
- <label class="rate-card ${selectedRate===r.id?'selected':''}">
-  <input type="radio" name="rateChoice" value="${r.id}" ${selectedRate===r.id?'checked':''} onchange="selectedRate='${r.id}';renderRateOptions();updatePrice()">
-  <strong>${r.name}</strong><small>${r.desc}</small>
- </label>
- `).join('');
-}
-
-function renderAddons(){
- $('addonChoices').innerHTML=ADDONS.map(a=>{
-  const qty=addonQuantities[a.id];
-  const selected=qty>0;
-  const detail=a.mode==='pax'?t('perPax'):a.mode==='set'?t('perSet'):t('perMattress');
-  const max=a.mode==='pax'?guestAdults+guestChildren:a.mode==='night'?2:10;
-  return `
-  <div class="addon-card">
-   <input type="checkbox" aria-label="${t(a.nameKey)}" ${selected?'checked':''} onchange="setAddon('${a.id}',this.checked)">
-   <div class="addon-info">
-    <strong>${t(a.nameKey)}</strong>
-    <small>${money(a.price)} / ${detail}</small>
-    <div class="addon-controls">
-     <button onclick="adjustAddon('${a.id}',-1)" aria-label="Decrease quantity">−</button>
-     <span>${qty}</span>
-     <button onclick="adjustAddon('${a.id}',1)" aria-label="Increase quantity" ${qty>=max?'disabled':''}>+</button>
-    </div>
-   </div>
+function renderVoucher(){
+  if(!curV)return;const v=curV,c=calc(v),u=c.u;
+  const row=(k,val)=>`<div><dt>${t(k)}</dt><dd>${val}</dd></div>`;
+  const ad=c.lines.length?c.lines.map(l=>esc(t(l.id+'n'))+' × '+l.q).join('<br>'):t('vNone');
+  $('#vWrap').innerHTML=`<div class="v-card" id="vCard">
+    <div class="v-head"><div><p class="eyebrow">Puncak Bannag Valley View</p><h2 id="vTitle">${t('vTitle')}</h2></div><div class="v-id"><small>${t('vId')}</small><b>${esc(v.id)}</b></div></div>
+    <p class="v-demo">${t('banner')}</p>
+    <dl class="v-grid">
+      ${row('lblUnit',esc(t(u.id+'n')))}${row('lblTier',esc(t('t_'+v.tier)))}
+      ${row('vCheckin',esc(fmtDate(v.ci))+' · '+t('tIn'))}${row('vCheckout',esc(fmtDate(v.co))+' · '+t('tOut'))}
+      ${row('vNights',esc(nightsLbl(c.n)))}${row('lblGuests',esc(t('guestsFmt',{a:v.ad,c:v.ch})))}
+      ${row('vAddons',ad)}${row('lblName',esc(v.name))}${row('lblPhone',esc(v.phone))}
+      ${v.arr?row('vArrival',esc(v.arr)):''}${v.notes?row('vNotes',esc(v.notes)):''}
+      ${row('vSlip',t(v.slip?'vSlipYes':'vSlipNo'))}
+    </dl>
+    <div class="bd">${bdHTML(c)}</div>
+    <p class="v-note">${t('vDep',{d:rm(DEPOSIT)})}</p>
+    <p class="v-note" style="background:#F0F5F2;color:var(--fern-d)">${t('vCheckin')} ${t('tIn')} · ${t('vCheckout')} ${t('tOut')}</p>
+    <p class="v-links"><a href="${MAPS_URL}" target="_blank" rel="noopener">${t('openMaps')}</a><a href="${WAZE_URL}" target="_blank" rel="noopener">${t('openWaze')}</a></p>
+    <p class="v-addr">Kampung Bannag, Jalan Tambunan–Penampang, 89650 Tambunan, Sabah · ${esc(WHATSAPP_DISPLAY)}</p>
   </div>`;
- }).join('')+`<div class="small">${t('ridersNote')}</div>`;
+  $('#vWA').href='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(summary(v));
 }
-
-function setAddon(id,checked){
- const a=ADDONS.find(x=>x.id===id);
- if(checked){
-  addonQuantities[id]=1;
- }else addonQuantities[id]=0;
- renderAddons();updatePrice();
-}
-function adjustAddon(id,change){
- const a=ADDONS.find(x=>x.id===id);
- const max=a.mode==='pax'?guestAdults+guestChildren:a.mode==='night'?2:10;
- addonQuantities[id]=Math.max(0,Math.min(max,addonQuantities[id]+change));
- renderAddons();updatePrice();
-}
-
-function updateCounters(){
- $('adultCount').textContent=guestAdults;
- $('childCount').textContent=guestChildren;
- $('capacityNote').textContent=t('maxCapacity')+' '+currentStay().capacity+' '+t('pax');
- renderAddons();
- updatePrice();
-}
-function changeGuest(type,delta){
- if(type==='adults'){
-  guestAdults=Math.max(1,Math.min(currentStay().capacity,guestAdults+delta));
- }else{
-  guestChildren=Math.max(0,Math.min(currentStay().capacity-guestAdults,guestChildren+delta));
- }
- for(const a of ADDONS){
-  if(a.mode==='pax')addonQuantities[a.id]=Math.min(addonQuantities[a.id],guestAdults+guestChildren);
- }
- updateCounters();
-}
-
-/* =========================================================
-   PRICE CALCULATIONS
-========================================================= */
-function calculatePrice(){
- const s=currentStay();
- const ci=$('bookingCheckin').value;
- const co=$('bookingCheckout').value;
- const nights=dateDiff(ci,co);
- const validNights=Math.max(0,nights);
- const multiplier=selectedRate==='flex'?1.15:1;
- const nightly=Math.round(s.rate*multiplier);
- const chalet=nightly*validNights;
- let addons=0;
- const lines=[];
-
- for(const a of ADDONS){
-  const qty=addonQuantities[a.id];
-  if(!qty)continue;
-  const isNight=a.mode==='night';
-  const amount=a.price*qty*(isNight?validNights:1);
-  addons+=amount;
-  lines.push({id:a.id,qty,amount});
- }
- return {nights:validNights,nightly,chalet,addons,online:chalet+addons,deposit:CONFIG.DEPOSIT,lines};
-}
-
-function updatePrice(){
- const p=calculatePrice();
- if($('nightsLabel'))$('nightsLabel').textContent=p.nights+' '+(p.nights===1?t('night'):t('nights'));
- if(!$('priceBreakdown'))return;
- $('priceBreakdown').innerHTML=`
- <h4>${t('priceBreakdown')}</h4>
- <div class="price-line"><span>${currentStay().name}</span><span>${money(p.nightly)} × ${p.nights}</span></div>
- <div class="price-line"><span>${t('voucherChalet')}</span><span>${money(p.chalet)}</span></div>
- <div class="price-line"><span>${t('voucherExtra')}</span><span>${money(p.addons)}</span></div>
- ${p.lines.map(line=>`<div class="price-line"><span>${t(line.id)} × ${line.qty}</span><span>${money(line.amount)}</span></div>`).join('')}
- <div class="price-line price-total"><span>${t('onlinePayment')}</span><span>${money(p.online)}</span></div>
- <div class="price-line deposit-line"><span>${t('voucherDeposit')}</span><span>${money(p.deposit)}</span></div>
- <div class="small">${t('depositFooter')}</div>
- `;
- $('drawerTotal').textContent=money(p.online);
-}
-
-/* =========================================================
-   FORM VALIDATION
-========================================================= */
-function validateStepOne(){
- let valid=true;
- document.querySelectorAll('.form-field').forEach(el=>el.classList.remove('invalid'));
-
- const ci=$('bookingCheckin').value;
- const co=$('bookingCheckout').value;
- if(!ci||ci<dateToday()){
-  $('checkinField').classList.add('invalid');valid=false;
- }
- if(!co||dateDiff(ci,co)<1){
-  $('checkoutField').classList.add('invalid');valid=false;
- }
- if(guestAdults<1){
-  showToast(t('errAdults'));valid=false;
- }
- if(guestAdults+guestChildren>currentStay().capacity){
-  showToast(t('errCapacity'));valid=false;
- }
- if(!$('guestName').value.trim()){
-  $('nameField').classList.add('invalid');valid=false;
- }
- const phone=$('guestPhone').value.trim();
- const digits=phone.replace(/\D/g,'');
- const normalized=digits.startsWith('60')?digits.slice(2):digits.startsWith('0')?digits.slice(1):digits;
- if(!/^1[0-9]{8,9}$/.test(normalized)){
-  $('phoneField').classList.add('invalid');valid=false;
- }
- if(!valid)showToast(t('errDate'));
- return valid;
-}
-
-function continueBooking(){
- if(currentStep===1){
-  if(!validateStepOne())return;
-  storageSet(CONFIG.STORAGE_PHONE,$('guestPhone').value.trim());
-  currentStep=2;
-  if(CONFIG.BOOKING_MODE==='HOLD_2HR'&&!holdEnd){
-   holdEnd=Date.now()+2*60*60*1000;
-   holdExpired=false;
-   startHoldTimer();
-  }
-  renderDrawer();
-  $('drawerAction').disabled=CONFIG.BOOKING_MODE==='INSTANT_100'&&!uploadedFile;
-  $('bookingDrawer').querySelector('.drawer-body').scrollTop=0;
-  return;
- }
- if(CONFIG.BOOKING_MODE==='INSTANT_100'&&!uploadedFile){
-  $('uploadError').style.display='block';
-  showToast(t('paymentRequired'));return;
- }
- if(CONFIG.BOOKING_MODE==='HOLD_2HR'&&holdExpired){
-  backToStepOne();return;
- }
- generateVoucher();
-}
-
-function backToStepOne(){
- currentStep=1;
- renderDrawer();
- $('bookingDrawer').querySelector('.drawer-body').scrollTop=0;
-}
-
-/* =========================================================
-   PAYMENT SLIP UPLOAD
-========================================================= */
-$('paymentSlip').addEventListener('change',e=>{
- const file=e.target.files?.[0];
- if(!file)return;
- if(!file.type.startsWith('image/')){
-  showToast(t('errSlip'));return;
- }
- if(file.size>10*1024*1024){
-  showToast('Maximum image size: 10 MB');e.target.value='';return;
- }
- uploadedFile=file;
- const reader=new FileReader();
- reader.onload=()=>{
-  uploadedData=reader.result;
-  $('uploadPreview').src=uploadedData;
-  $('uploadPreview').style.display='block';
-  $('removeUpload').style.display='block';
-  $('uploadError').style.display='none';
-  $('drawerAction').disabled=false;
- };
- reader.readAsDataURL(file);
-});
-function removeSlip(){
- uploadedFile=null;uploadedData='';
- $('paymentSlip').value='';
- $('uploadPreview').src='';
- $('uploadPreview').style.display='none';
- $('removeUpload').style.display='none';
- $('drawerAction').disabled=CONFIG.BOOKING_MODE==='INSTANT_100';
-}
-
-/* =========================================================
-   PAYMENT HELPERS
-========================================================= */
-async function copyText(text){
- try{
-  if(navigator.clipboard&&window.isSecureContext){
-   await navigator.clipboard.writeText(text);
-  }else{
-   const el=document.createElement('textarea');
-   el.value=text;el.style.position='fixed';el.style.opacity='0';
-   document.body.appendChild(el);el.select();
-   document.execCommand('copy');el.remove();
-  }
-  showToast(t('toastCopied'));
- }catch(e){showToast(t('toastError'))}
-}
-function copyAccount(){copyText(CONFIG.ACCOUNT_NUMBER)}
-function renderVoucherPill(){
- const saved=storageGet(CONFIG.STORAGE_VOUCHER);
- $('savedVoucherPill').classList.toggle('show',!!saved);
- if(saved){
+$('#vSave').addEventListener('click',async()=>{
+  if(!window.html2canvas||!curV){toast(t('tShot'));return}
   try{
-   const v=JSON.parse(saved);
-   $('savedVoucherPill').textContent=t('voucherSaved')+' '+v.id+' · View';
-  }catch(e){}
- }
-}
-
-/* =========================================================
-   OPTIONAL 2-HOUR HOLD MODE
-========================================================= */
-function startHoldTimer(){
- clearInterval(holdInterval);
- $('holdTimerArea').innerHTML=`<div class="hold-countdown" id="holdCountdown"></div><div class="info-note">${t('holdInfo')}</div>`;
- updateHoldTimer();
- holdInterval=setInterval(updateHoldTimer,1000);
-}
-function updateHoldTimer(){
- const el=$('holdCountdown');
- if(!el)return;
- const remaining=holdEnd-Date.now();
- if(remaining<=0){
-  clearInterval(holdInterval);
-  holdExpired=true;
-  el.textContent=t('expired');
-  el.style.color='#B63B30';
-  $('drawerAction').disabled=true;
-  showToast(t('toastExpired'));
-  setTimeout(()=>{if(currentStep===2)backToStepOne()},2500);
-  return;
- }
- const h=Math.floor(remaining/3600000);
- const m=Math.floor((remaining%3600000)/60000);
- const s=Math.floor((remaining%60000)/1000);
- el.textContent=t('expiry')+' '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
-}
-
-/* =========================================================
-   VOUCHER GENERATION
-========================================================= */
-function randomVoucherId(){
- const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
- let random='';
- for(let i=0;i<4;i++)random+=chars[Math.floor(Math.random()*chars.length)];
- return 'SLR-'+dateToday().replace(/-/g,'')+'-'+random;
-}
-
-function generateVoucher(){
- const p=calculatePrice();
- const v={
-  id:randomVoucherId(),
-  created:new Date().toISOString(),
-  stayId:selectedStay,
-  stay:currentStay().name,
-  rate:selectedRate,
-  rateName:selectedRate==='direct'?t('directName'):t('flexName'),
-  checkin:$('bookingCheckin').value,
-  checkout:$('bookingCheckout').value,
-  nights:p.nights,
-  adults:guestAdults,
-  children:guestChildren,
-  name:$('guestName').value.trim(),
-  phone:$('guestPhone').value.trim(),
-  arrival:$('arrivalTime').value,
-  notes:$('bookingNotes').value.trim(),
-  addons:p.lines,
-  prices:p,
-  deposit:CONFIG.DEPOSIT,
-  maps:CONFIG.MAPS_QUERY
- };
- currentVoucher=v;
- storageSet(CONFIG.STORAGE_VOUCHER,JSON.stringify(v));
- renderVoucher(v);
- closeDrawer();
- $('voucherOverlay').classList.add('open');
- renderVoucherPill();
-}
-
-function reopenSavedVoucher(){
- const saved=storageGet(CONFIG.STORAGE_VOUCHER);
- if(!saved)return;
- try{
-  currentVoucher=JSON.parse(saved);
-  voucherMode='saved';
-  renderVoucher(currentVoucher);
-  $('voucherOverlay').classList.add('open');
- }catch(e){showToast(t('toastError'))}
-}
-
-function renderVoucher(v){
- const p=v.prices;
- const addons=v.addons?.length?v.addons.map(a=>`
-  <p>${t(a.id)} × ${a.qty} — <strong>${money(a.amount)}</strong></p>
- `).join(''):`<p>${t('noAddon')}</p>`;
- const maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CONFIG.MAPS_QUERY);
- const waze='https://waze.com/ul?q='+encodeURIComponent(CONFIG.MAPS_QUERY)+'&navigate=yes';
-
- $('voucherPaper').innerHTML=`
- <div class="voucher-brand">
-  <div class="eyebrow">SABANDAR · TUARAN · SABAH</div>
-  <h2>${t('voucherTitle')}</h2>
-  <div class="small">${t('voucherSub')}</div>
- </div>
- <div class="voucher-id">${t('voucherID')}: ${v.id}</div>
- <h3>${v.stay}</h3>
- <div class="voucher-details">
-  <div class="voucher-detail"><small>${t('voucherTier')}</small><strong>${v.rateName}</strong></div>
-  <div class="voucher-detail"><small>${t('voucherDates')}</small><strong>${fmtDate(v.checkin)} – ${fmtDate(v.checkout)}</strong></div>
-  <div class="voucher-detail"><small>${t('nights').toUpperCase()}</small><strong>${v.nights}</strong></div>
-  <div class="voucher-detail"><small>${t('voucherGuests')}</small><strong>${v.adults} ${t('adults')} · ${v.children} ${t('children')}</strong></div>
-  <div class="voucher-detail"><small>${t('voucherName')}</small><strong>${escapeHTML(v.name)}</strong></div>
-  <div class="voucher-detail"><small>${t('voucherPhone')}</small><strong>${escapeHTML(v.phone)}</strong></div>
-  <div class="voucher-detail"><small>${t('arrivalTime')}</small><strong>${escapeHTML(v.arrival)}</strong></div>
- </div>
- <div class="voucher-summary">
-  <strong>${t('voucherAddons')}</strong>
-  ${addons}
-  <hr style="border:0;border-top:1px dashed #E8DED2;margin:13px 0">
-  <strong>${t('voucherBreakdown')}</strong>
-  <p>${t('voucherChalet')}: <strong>${money(p.chalet)}</strong></p>
-  <p>${t('voucherExtra')}: <strong>${money(p.addons)}</strong></p>
-  <p>${t('voucherOnline')}: <strong>${money(p.online)}</strong></p>
-  <p style="color:#3A6B5C">${t('voucherDeposit')}: <strong>${money(v.deposit)}</strong></p>
- </div>
- <div class="voucher-note">
-  <strong>${t('voucherTimes')}</strong><br>
-  ${t('depositFooter')}<br><br>
-  ${t('voucherThanks')}<br><br>
-  <strong>${t('voucherDisclaimer')}</strong>
- </div>
- <div class="voucher-links">
-  <a href="${maps}" target="_blank" rel="noopener">Google Maps ↗</a>
-  <a href="${waze}" target="_blank" rel="noopener">Waze ↗</a>
- </div>
- `;
-}
-
-function escapeHTML(str){
- return String(str??'').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- })[c]);
-}
-
-function closeVoucher(){
- $('voucherOverlay').classList.remove('open');
-}
-
-/* =========================================================
-   VOUCHER EXPORT / SHARE / WHATSAPP
-========================================================= */
-function loadHtml2Canvas(){
- return new Promise((resolve,reject)=>{
-  if(window.html2canvas){resolve(window.html2canvas);return}
-  const script=document.createElement('script');
-  script.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
-  script.onload=()=>window.html2canvas?resolve(window.html2canvas):reject();
-  script.onerror=reject;
-  document.head.appendChild(script);
- });
-}
-
-async function saveVoucherPNG(){
- try{
-  const html2canvas=await loadHtml2Canvas();
-  const canvas=await html2canvas($('voucherPaper'),{
-   scale:2,backgroundColor:'#ffffff',useCORS:true
-  });
-  const link=document.createElement('a');
-  link.download=(currentVoucher?.id||'Sabandar-Voucher')+'.png';
-  link.href=canvas.toDataURL('image/png');
-  link.click();
-  showToast(t('toastSaved'));
- }catch(e){
-  showToast(t('toastImage'));
- }
-}
-
-function buildSummary(v){
- const p=v.prices;
- return [
-  'SABANDAR LEISURE RIDES & CHALETS',
-  'Booking Voucher: '+v.id,
-  'Chalet: '+v.stay,
-  'Rate: '+v.rateName,
-  'Check-in: '+fmtDate(v.checkin),
-  'Check-out: '+fmtDate(v.checkout),
-  'Nights: '+v.nights,
-  'Guests: '+v.adults+' adults, '+v.children+' children',
-  'Name: '+v.name,
-  'WhatsApp: '+v.phone,
-  'Add-ons: '+(v.addons.length?v.addons.map(a=>t(a.id)+' x '+a.qty).join(', '):t('noAddon')),
-  'Chalet total: '+money(p.chalet),
-  'Add-ons total: '+money(p.addons),
-  'Online payment: '+money(p.online),
-  'Refundable arrival deposit: '+money(v.deposit),
-  'Check-in 2:00 PM / Check-out 12:00 PM',
-  'Location: '+CONFIG.MAPS_QUERY,
-  'WhatsApp: https://wa.me/'+CONFIG.WHATSAPP_NUMBER,
-  'Google Maps: https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CONFIG.MAPS_QUERY),
-  'Demo voucher — not an official booking confirmation.'
- ].join('\n');
-}
-
-async function shareVoucher(){
- const summary=buildSummary(currentVoucher);
- try{
-  if(navigator.share){
-   await navigator.share({title:'Sabandar Booking '+currentVoucher.id,text:summary});
-  }else{
-   await copyText(summary);
-  }
- }catch(e){
-  if(e.name!=='AbortError')copyText(summary);
- }
-}
-
-function sendWhatsApp(){
- const summary=buildSummary(currentVoucher);
- window.open('https://wa.me/'+CONFIG.WHATSAPP_NUMBER+'?text='+encodeURIComponent(summary),'_blank','noopener');
-}
-
-async function copySummary(){
- await copyText(buildSummary(currentVoucher));
- showToast(t('copiedSummary'));
-}
-
-/* =========================================================
-   AVAILABILITY WHATSAPP LINK
-========================================================= */
-function openAvailabilityWhatsApp(){
- const message='Hello Sabandar Leisure Rides & Chalets! I would like to check chalet and horse/ATV availability. Please assist me.';
- window.open('https://wa.me/'+CONFIG.WHATSAPP_NUMBER+'?text='+encodeURIComponent(message),'_blank','noopener');
-}
-</script>
-
-<script>
-/* =========================================================
-   SCROLL RESTORATION: ALWAYS START AT TOP
-========================================================= */
-history.scrollRestoration='manual';
-
-function forceTop(){
- const old=document.documentElement.style.scrollBehavior;
- document.documentElement.style.scrollBehavior='auto';
- if(location.hash){
-  history.replaceState(null,'',location.pathname+location.search);
- }
- window.scrollTo(0,0);
- requestAnimationFrame(()=>{
-  window.scrollTo(0,0);
-  setTimeout(()=>{
-   window.scrollTo(0,0);
-   document.documentElement.style.scrollBehavior=old;
-  },100);
- });
-}
-forceTop();
-document.addEventListener('DOMContentLoaded',forceTop);
-window.addEventListener('load',forceTop);
-window.addEventListener('pageshow',forceTop);
-
-/* =========================================================
-   INITIALIZATION
-========================================================= */
-document.addEventListener('DOMContentLoaded',()=>{
- const savedLanguage=storageGet(CONFIG.STORAGE_LANGUAGE);
- language=T[savedLanguage]?savedLanguage:'en';
-
- setupDates();
- updateMaps();
- renderStays();
- renderRules();
- applyLanguage();
-
- $('guestPhone').value=storageGet(CONFIG.STORAGE_PHONE)||'';
- $('drawerAction').textContent=t('continuePayment');
-
- // Restore saved voucher shortcut.
- renderVoucherPill();
-
- // Reveal animations.
- if('IntersectionObserver' in window&&!reducedMotion){
-  const observer=new IntersectionObserver(entries=>{
-   entries.forEach(entry=>{
-    if(entry.isIntersecting){
-     entry.target.classList.add('visible');
-     observer.unobserve(entry.target);
-    }
-   });
-  },{threshold:.1});
-  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
- }else{
-  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
- }
+    const cv=await html2canvas($('#vCard'),{scale:2,backgroundColor:'#ffffff',useCORS:true});
+    cv.toBlob(b=>{
+      if(!b){toast(t('tShot'));return}
+      const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=curV.id+'.png';document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(t('tSaved'));
+    },'image/png');
+  }catch(e){toast(t('tShot'))}
 });
-</script>
-
-<!-- WhatsApp availability action -->
-<script>
-document.addEventListener('DOMContentLoaded',()=>{
- const note=document.createElement('div');
- note.className='info-note';
- note.style.marginTop='15px';
- note.innerHTML='<button type="button" class="btn btn-sage" style="width:100%" onclick="openAvailabilityWhatsApp()">'+t('waAvailability')+' ↗</button>';
- $('stepTwo').appendChild(note);
+$('#vShare').addEventListener('click',async()=>{
+  if(!curV)return;const text=summary(curV);
+  if(navigator.share){try{await navigator.share({title:'Puncak Bannag Valley View — '+curV.id,text});return}catch(e){if(e&&e.name==='AbortError')return}}
+  toast((await copyText(text))?t('tCopiedSum'):t('copyFail'));
 });
-</script>
+$('#vCopy').addEventListener('click',async()=>{if(curV)toast((await copyText(summary(curV)))?t('tCopiedSum'):t('copyFail'))});
 
+/* ============ INIT ============ */
+(function init(){
+  try{const g=JSON.parse(store.get('pbv_guest')||'null');if(g){S.name=g.name||'';S.phone=g.phone||''}}catch(e){}
+  let l=store.get('pbv_lang');
+  if(!I[l]){const n=(navigator.language||'en').toLowerCase();l=n.startsWith('ms')?'ms':n.startsWith('zh')?'zh':'en'}
+  $('#h-ad').innerHTML=Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
+  $('#h-ch').innerHTML=Array.from({length:10},(_,i)=>`<option value="${i}">${i}</option>`).join('');
+  $('#qr').innerHTML=qrSVG();
+  $('#btnMaps').href=MAPS_URL;$('#btnWaze').href=WAZE_URL;
+  const fw=$('#fWa');fw.href='https://wa.me/'+WHATSAPP_NUMBER;fw.textContent=WHATSAPP_DISPLAY;
+  buildAddons();fillHero();
+  $$('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang,true)));
+  setLang(l,false);
+  observe();
+})();
+</script>
 </body>
 </html>
